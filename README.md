@@ -17,23 +17,57 @@ py -3.12 -m venv .venv
 
 ### 리눅스 호스팅
 
-본실험은 호스팅에서 실행한다. 코어 4개, 메모리 8GB 이상과 **재시작해도 지워지지 않는 디스크**가 필요하다. GPU는 쓰지 않는다.
+본실험은 호스팅에서 실행한다. 최소 코어 4개, 메모리 8GB와 **꺼도 지워지지 않는 디스크**가 필요하다. GPU는 쓰지 않는다. [run_hosting.sh](run_hosting.sh)가 갈 수 있는 단계까지 실행하고, 결과를 구글 드라이브에 올린 뒤 호스팅을 끈다.
+
+**1. 설치**
 
 ```bash
+export JULIA_DEPOT_PATH="$PWD/.venv/julia_depot:"
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -c "import pysr"
-.venv/bin/python -m pytest -q
-.venv/bin/python -m heurishift2 verify
-nohup .venv/bin/python -m heurishift2 budget --sr-jobs 4 > budget.log 2>&1 &
 ```
 
-- 세 번째 줄은 Julia를 미리 설치한다. 건너뛰면 PySR 프로세스 여러 개가 동시에 설치를 시도한다.
-- `budget`은 100,000·300,000·1,000,000단위를 돌리고, 필요하면 3,000,000단위까지 간다. 예행연습 환경의 속도로 코어 하나에 2~10시간이고, 4개를 함께 돌리면 줄어든다.
-- 중간 결과는 `work/`에 실행 단위로 저장된다. 3,000,000단위 실행 하나는 약 30~40분이며, 그 도중에 끊기면 그 실행만 처음부터 다시 한다. `work/`는 커밋되지 않으므로 디스크가 초기화되면 사라진다.
-- 동결 커밋 두 번은 호스팅의 저장소에 있어야 한다. 모델 동결은 호스팅에서 커밋하므로 `git config user.name`과 `user.email`을 미리 설정한다.
-- 호스팅에서는 아래 명령의 `.venv\Scripts\python`을 `.venv/bin/python`으로 바꿔 쓴다.
-- 이 코드는 아직 Windows에서만 실행해 봤다. `pytest`와 `verify`가 통과하는지 먼저 확인한다.
+마지막 줄은 Julia를 미리 설치한다. 첫 줄은 Julia 패키지를 가상환경 안에 두어, 호스팅을 껐다 켜도 다시 받지 않게 한다.
+
+**2. 구글 드라이브 연결** · [rclone](https://rclone.org/install/)을 설치하고 `rclone config`로 원격을 만든다. 이름은 `gdrive`, 종류는 `drive`, 권한(scope)은 rclone이 만든 파일만 다루는 `drive.file`로 한다. 호스팅에는 브라우저가 없으므로 자동 설정 질문에 `n`으로 답하고, 화면에 나오는 `rclone authorize` 명령을 브라우저가 있는 PC에서 실행해 나온 코드를 붙여 넣는다. 이 코드는 드라이브 접근 권한이므로 저장소에 넣지 않는다.
+
+**3. 실행**
+
+```bash
+nohup bash run_hosting.sh > /dev/null 2>&1 &
+tail -f run.log
+```
+
+한 번 켤 때 갈 수 있는 곳까지만 간다. 두 번 실행해야 끝난다.
+
+| 실행 | 단계 | 끝난 뒤 할 일 |
+|---|---|---|
+| 첫 번째 | `verify`, `budget`, `dryrun` | 계획서에 `max_evals`를 적고 동결 커밋. 호스팅을 켜고 `git pull` 뒤 다시 실행 |
+| 두 번째 | `verify`, `generate`부터 `freeze`, 모델 동결 커밋, `final`, `analyses`, `timing` | 결과 확인 |
+
+- 드라이브의 `HeuriShift-II` 폴더에 `results/plan2/`와 `work/`를 올린다. 실행 중에는 15분마다, 끝나면 한 번 더 올리고 `results/plan2/`를 원본과 비교한다. 결과는 `work/hosting/status.txt`에 한 줄로, 전체 로그는 `run.log`에 있다.
+- 단계가 실패해도 그때까지의 결과와 로그를 올리고 끈다. 다시 실행하면 끝난 단계와 PySR 실행은 건너뛴다.
+- 마지막 업로드가 여섯 번 실패하면 결과를 잃지 않도록 **끄지 않는다**. 시작 전 확인(드라이브, 종료 방법, 테스트)에서 멈춘 경우와 새로 실행한 단계가 없는 경우에도 끄지 않는다.
+- 두 번째 실행은 모델 동결을 호스팅에서 자동으로 커밋한다. `git config user.name`과 `user.email`을 미리 설정한다. GitHub에는 올리지 않는다. 커밋이 담긴 `work/hosting/repository.bundle`을 드라이브에서 받아 `git pull repository.bundle HEAD`로 가져온다.
+- `shutdown`으로 끄지 못하거나 꺼도 요금이 계속 나오는 호스팅에서는 그 업체의 종료 명령을 `STOP_CMD="..."`로 앞에 붙인다. 컨테이너에서는 이 값이 없으면 시작하지 않는다. 끄지 않으려면 `STOP_CMD=true`로 실행한다.
+- `SR_JOBS`(기본 4)는 동시에 돌릴 PySR 수다. 하나당 메모리를 약 1.5GB 쓴다. `JOBS`(기본 4)는 탐색 스레드 수다.
+- 예산 실험은 예행연습 환경의 속도로 코어 하나에 2~10시간이다. 3,000,000단위 실행 하나는 약 30~40분이고, 그 도중에 끊기면 그 실행만 처음부터 다시 한다.
+- 단계를 직접 실행할 때는 아래 명령의 `.venv\Scripts\python`을 `.venv/bin/python`으로 바꿔 쓴다.
+- 이 코드는 아직 Windows에서만 실행해 봤다. 스크립트가 시작할 때 테스트와 `verify`를 먼저 돌린다.
+
+#### Runpod
+
+| 항목 | 값 |
+|---|---|
+| 서버 | CPU Pod, 16 vCPU, 메모리 64GB (3 GHz General Purpose) |
+| 이미지 | `runpod/base:3.1.1-ubuntu2404`. Python 3.12가 들어 있다 |
+| 저장 공간 | 네트워크 볼륨 20GB를 `/workspace`에 연결. **CPU Pod는 네트워크 볼륨이 없으면 끌 때 모든 파일이 지워진다** |
+| 실행 | `SR_JOBS=10 JOBS=16 nohup bash run_hosting.sh > /dev/null 2>&1 &` |
+
+- 저장소는 `/workspace` 안에 받는다. `rclone config` 전에 `export RCLONE_CONFIG=/workspace/rclone.conf`를 실행해 드라이브 연결도 그 안에 저장한다.
+- `rclone` 실행 파일은 `/workspace` 밖에 설치되므로, 서버를 다시 켜면 한 번 더 설치한다.
+- 종료 명령은 스크립트가 `runpodctl pod stop`으로 정한다. 끈 뒤에도 네트워크 볼륨 요금은 볼륨을 지울 때까지 나온다.
 
 ## 실행 순서
 
@@ -49,7 +83,7 @@ nohup .venv/bin/python -m heurishift2 budget --sr-jobs 4 > budget.log 2>&1 &
 | 6 | `train` | 선형식 50개, SR 20회 학습과 후보 정리 | 계획 동결 커밋 |
 | 7 | `select` | 주 비교와 필수 분석에 쓸 수식과 w 선택 | 6번 결과 |
 | 8 | `quality` | 품질 확인, 필요하면 w를 0.05씩 낮춤 | 7번 결과 |
-| 9 | `freeze` | 수식, w, 코드·자료 해시를 `model.json`에 기록. **직접 커밋** | 8번 결과 |
+| 9 | `freeze` | 수식, w, 코드·자료 해시를 `model.json`에 기록. 커밋해야 다음으로 간다(`run_hosting.sh`는 자동 커밋) | 8번 결과 |
 | 10 | `final` | 최종 8,000문제 평가와 RQ1 판정 | 모델 동결 커밋 |
 | 11 | `analyses`, `timing` | 6절의 필수 보조 분석과 실행 시간 | 10번 결과 |
 

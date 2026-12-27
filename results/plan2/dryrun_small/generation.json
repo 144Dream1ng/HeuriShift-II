@@ -1,0 +1,23 @@
+{
+  "select": {
+    "problems": 136,
+    "sha256": "cc01f0e8095339c54ed6bbae63a1d45a02330bd0c7eef5c3d023036d79a9b057",
+    "source": "held_out"
+  },
+  "quality": {
+    "problems": 542,
+    "sha256": "696ac41c916691811c1f7de100e7cc255a94f9b3da5c7de524e75179d87b4bb9",
+    "source": "train"
+  },
+  "final": {
+    "problems": 678,
+    "sha256": "f332a088c557177ff6323442d950ce164c426d11d94437e1333bd50a8e03a5dd",
+    "source": "phase10"
+  },
+  "external": {
+    "problems": 55,
+    "sha256": "d60b0409e34ff5bb7608a1813b3e6dd039e888df3cf6132b3ab2d38ca57e6cff",
+    "source": "external"
+  },
+  "volume1_components": 0
+}

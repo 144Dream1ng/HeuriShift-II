@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "training_rows": 152756,
+  "training_sha256": "128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d",
+  "largest_linear_loss_difference": 4.924581002985207e-07,
+  "rehearsal_rows": 1485,
+  "identical_rows": 1479,
+  "different_rows": [
+    {
+      "equation": "max(1.0111347, min(logabs1(x2), sqrtabs(x0))) + min(x3, x1 + x2)",
+      "w": 1.0,
+      "same_failures": true,
+      "archived": 17.0607,
+      "reproduced": 17.0575
+    },
+    {
+      "equation": "max(1.0111347, min(logabs1(x2), sqrtabs(x0))) + min(x3, x1 + x2)",
+      "w": 1.25,
+      "same_failures": true,
+      "archived": 16.287,
+      "reproduced": 16.287
+    },
+    {
+      "equation": "min(x3, x1 + x2) + max(1.0111347, min(logabs1(x2), x0))",
+      "w": 1.0,
+      "same_failures": true,
+      "archived": 16.8886,
+      "reproduced": 16.8854
+    },
+    {
+      "equation": "min(x3, x1 + x2) + max(1.0111347, min(logabs1(x2), x0))",
+      "w": 1.25,
+      "same_failures": true,
+      "archived": 16.0876,
+      "reproduced": 16.0877
+    },
+    {
+      "equation": "max(x1 + 1.001509, logabs1(x2) + x3)",
+      "w": 1.0,
+      "same_failures": true,
+      "archived": 16.8632,
+      "reproduced": 16.8582
+    },
+    {
+      "equation": "max(x1 + 1.001509, logabs1(x2) + x3)",
+      "w": 1.25,
+      "same_failures": true,
+      "archived": 15.5664,
+      "reproduced": 15.5668
+    }
+  ],
+  "max_expansions": 40092
+}

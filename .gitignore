@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# HeuriShift-II
+# 1편 고정 커밋의 복제본과 재생성할 수 있는 대용량 중간 파일
+/external/
+/work/

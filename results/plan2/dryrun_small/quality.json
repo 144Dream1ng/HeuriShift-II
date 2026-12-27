@@ -1,0 +1,202 @@
+{
+  "problems": 542,
+  "limit": 0,
+  "groups": {
+    "LIN": {
+      "weight": 148,
+      "passed": true,
+      "history": [
+        {
+          "weight": 158,
+          "failures": 1
+        },
+        {
+          "weight": 153,
+          "failures": 1
+        },
+        {
+          "weight": 148,
+          "failures": 0
+        }
+      ]
+    },
+    "SR": {
+      "weight": 114,
+      "passed": false,
+      "history": [
+        {
+          "weight": 129,
+          "failures": 6
+        },
+        {
+          "weight": 124,
+          "failures": 5
+        },
+        {
+          "weight": 119,
+          "failures": 2
+        },
+        {
+          "weight": 114,
+          "failures": 1
+        }
+      ]
+    },
+    "LIN_lambda1": {
+      "weight": 89,
+      "passed": false,
+      "history": [
+        {
+          "weight": 104,
+          "failures": 5
+        },
+        {
+          "weight": 99,
+          "failures": 5
+        },
+        {
+          "weight": 94,
+          "failures": 1
+        },
+        {
+          "weight": 89,
+          "failures": 1
+        }
+      ]
+    },
+    "SR_lambda1": {
+      "weight": 70,
+      "passed": true,
+      "history": [
+        {
+          "weight": 75,
+          "failures": 1
+        },
+        {
+          "weight": 70,
+          "failures": 0
+        }
+      ]
+    },
+    "LIN_lambda10": {
+      "weight": 148,
+      "passed": true,
+      "history": [
+        {
+          "weight": 158,
+          "failures": 1
+        },
+        {
+          "weight": 153,
+          "failures": 1
+        },
+        {
+          "weight": 148,
+          "failures": 0
+        }
+      ]
+    },
+    "SR_lambda10": {
+      "weight": 114,
+      "passed": false,
+      "history": [
+        {
+          "weight": 129,
+          "failures": 6
+        },
+        {
+          "weight": 124,
+          "failures": 5
+        },
+        {
+          "weight": 119,
+          "failures": 2
+        },
+        {
+          "weight": 114,
+          "failures": 1
+        }
+      ]
+    },
+    "SR_seed201": {
+      "weight": 114,
+      "passed": false,
+      "history": [
+        {
+          "weight": 129,
+          "failures": 6
+        },
+        {
+          "weight": 124,
+          "failures": 5
+        },
+        {
+          "weight": 119,
+          "failures": 2
+        },
+        {
+          "weight": 114,
+          "failures": 1
+        }
+      ]
+    },
+    "SR_seed202": {
+      "weight": 62,
+      "passed": true,
+      "history": [
+        {
+          "weight": 67,
+          "failures": 1
+        },
+        {
+          "weight": 62,
+          "failures": 0
+        }
+      ]
+    },
+    "H2": {
+      "weight": 135,
+      "passed": false,
+      "history": [
+        {
+          "weight": 150,
+          "failures": 5
+        },
+        {
+          "weight": 145,
+          "failures": 1
+        },
+        {
+          "weight": 140,
+          "failures": 1
+        },
+        {
+          "weight": 135,
+          "failures": 1
+        }
+      ]
+    },
+    "H4": {
+      "weight": 110,
+      "passed": false,
+      "history": [
+        {
+          "weight": 125,
+          "failures": 1
+        },
+        {
+          "weight": 120,
+          "failures": 1
+        },
+        {
+          "weight": 115,
+          "failures": 1
+        },
+        {
+          "weight": 110,
+          "failures": 1
+        }
+      ]
+    }
+  }
+}

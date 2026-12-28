@@ -1,0 +1,5 @@
+method,penalty,candidates,eligible,spearman
+SR,1,11,11,0.2455
+LIN,1,25,25,0.5599
+SR,10,10,10,0.6687
+LIN,10,25,25,0.6951

@@ -79,9 +79,9 @@ tail -f run.log
 - 두 번째 실행은 모델 동결을 호스팅에서 자동으로 커밋한다. `git config user.name`과 `user.email`을 미리 설정한다. 이 커밋은 `claude/hosting-results`의 이력에 함께 올라간다. 같은 커밋이 `work/hosting/repository.bundle`에도 있다.
 - `shutdown`으로 끄지 못하거나 꺼도 요금이 계속 나오는 호스팅에서는 그 업체의 종료 명령을 `STOP_CMD="..."`로 앞에 붙인다. 컨테이너에서는 이 값이 없으면 시작하지 않는다. 끄지 않으려면 `STOP_CMD=true`로 실행한다.
 - `SR_JOBS`(기본 4)는 동시에 돌릴 PySR 수다. 하나당 메모리를 약 1.5GB 쓴다. `JOBS`(기본 4)는 탐색 스레드 수다.
-- 예산 실험은 예행연습 환경의 속도로 코어 하나에 2~10시간이다. 3,000,000단위 실행 하나는 약 30~40분이고, 그 도중에 끊기면 그 실행만 처음부터 다시 한다.
+- 예산 실험은 예행연습 환경의 속도로 코어 하나에 2\~10시간이다. 3,000,000단위 실행 하나는 약 30\~40분이고, 그 도중에 끊기면 그 실행만 처음부터 다시 한다.
 - 단계를 직접 실행할 때는 아래 명령의 `.venv\Scripts\python`을 `.venv/bin/python`으로 바꿔 쓴다.
-- 이 코드는 아직 Windows에서만 실행해 봤다. 스크립트가 시작할 때 테스트와 `verify`를 먼저 돌린다.
+- 코드는 Windows에서 만들었고, 본실험은 Runpod 서버(Ubuntu 20.04)에서 실행했다. 스크립트가 시작할 때 테스트와 `verify`를 먼저 돌린다.
 
 #### Runpod
 
@@ -91,7 +91,7 @@ tail -f run.log
 | 이미지 | 기본값 `runpod/base:0.7.0-ubuntu2004`. Python 3.12가 들어 있다 |
 | 저장 공간 | 컨테이너 디스크 10GB, 네트워크 볼륨 20GB를 `/workspace`에 연결. **CPU Pod는 네트워크 볼륨이 없으면 끌 때 모든 파일이 지워진다** |
 
-서버의 터미널에서 차례로 실행한다. 이 저장소는 비공개라, `github_key.pub`의 내용을 저장소의 Settings → Deploy keys에 쓰기 권한과 함께 등록한 뒤 `git clone`을 실행한다.
+서버의 터미널에서 차례로 실행한다. 서버가 결과를 올리려면 쓰기 권한이 필요하므로, `github_key.pub`의 내용을 저장소의 Settings → Deploy keys에 쓰기 권한과 함께 등록한 뒤 `git clone`을 실행한다.
 
 ```bash
 cd /workspace

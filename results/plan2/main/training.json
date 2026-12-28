@@ -1,0 +1,226 @@
+{
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06",
+  "max_evals": 100000,
+  "runs": [
+    {
+      "penalty": 1,
+      "seed": 201,
+      "max_evals": 100000,
+      "used_evals": 100015.62440879279,
+      "seconds": 98.2,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 202,
+      "max_evals": 100000,
+      "used_evals": 100032.12924181392,
+      "seconds": 133.0,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 203,
+      "max_evals": 100000,
+      "used_evals": 100028.19655330107,
+      "seconds": 78.4,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 204,
+      "max_evals": 100000,
+      "used_evals": 100000.0185427642,
+      "seconds": 86.9,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 205,
+      "max_evals": 100000,
+      "used_evals": 100040.13158471722,
+      "seconds": 77.8,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 206,
+      "max_evals": 100000,
+      "used_evals": 100022.66792790874,
+      "seconds": 111.8,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 207,
+      "max_evals": 100000,
+      "used_evals": 100023.6910875707,
+      "seconds": 88.8,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 208,
+      "max_evals": 100000,
+      "used_evals": 100038.83538911615,
+      "seconds": 70.9,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 209,
+      "max_evals": 100000,
+      "used_evals": 100021.90999868442,
+      "seconds": 103.8,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 210,
+      "max_evals": 100000,
+      "used_evals": 100002.30644423698,
+      "seconds": 76.7,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 201,
+      "max_evals": 100000,
+      "used_evals": 100028.08475797306,
+      "seconds": 66.1,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 202,
+      "max_evals": 100000,
+      "used_evals": 100002.19970431809,
+      "seconds": 92.5,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 203,
+      "max_evals": 100000,
+      "used_evals": 100010.94900113388,
+      "seconds": 59.1,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 204,
+      "max_evals": 100000,
+      "used_evals": 100030.68892007193,
+      "seconds": 112.9,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 205,
+      "max_evals": 100000,
+      "used_evals": 100001.95653099958,
+      "seconds": 78.4,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 206,
+      "max_evals": 100000,
+      "used_evals": 100010.5671392148,
+      "seconds": 65.2,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 207,
+      "max_evals": 100000,
+      "used_evals": 100023.17028647322,
+      "seconds": 68.2,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 208,
+      "max_evals": 100000,
+      "used_evals": 100019.68477300773,
+      "seconds": 102.7,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 209,
+      "max_evals": 100000,
+      "used_evals": 100026.98651264477,
+      "seconds": 78.0,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 210,
+      "max_evals": 100000,
+      "used_evals": 100033.28641679876,
+      "seconds": 63.3,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    }
+  ]
+}

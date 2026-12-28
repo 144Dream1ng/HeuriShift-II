@@ -86,3 +86,49 @@ l1_e300000_s105: 300017 evals, 254.3 s
 l1_e300000_s101: 300018 evals, 253.6 s
 l10_e300000_s104: 300035 evals, 254.5 s
 l10_e300000_s105: 300022 evals, 265.8 s
+Warning: Permanently added the ECDSA host key for IP address '140.82.121.4' to the list of known hosts.
+l1_e1000000_s104: 1000017 evals, 538.3 s
+l10_e1000000_s101: 1000036 evals, 523.2 s
+l10_e1000000_s103: 1000022 evals, 574.7 s
+l10_e1000000_s102: 1000014 evals, 583.8 s
+l1_e1000000_s103: 1000004 evals, 622.0 s
+l10_e1000000_s104: 1000001 evals, 671.0 s
+l1_e1000000_s101: 1000019 evals, 705.4 s
+l1_e1000000_s102: 1000007 evals, 829.7 s
+l1_e1000000_s105: 1000035 evals, 813.1 s
+l10_e1000000_s105: 1000030 evals, 908.4 s
+max_evals = 100,000 (수렴). 계획서에 적으세요.
+[2026-12-28 08:36:41] 시작: dryrun
+[generate]
+{'select': 136, 'quality': 542, 'final': 678, 'external': 55}
+[train]
+0 of 4 runs already done
+l10_e3000_s202: 3013 evals, 33.1 s
+l1_e3000_s201: 3015 evals, 33.8 s
+l1_e3000_s202: 3027 evals, 33.9 s
+l10_e3000_s201: 3014 evals, 35.1 s
+{'LIN': 50, 'SR': 21, 'LIN_lambda1': 25, 'SR_lambda1': 11, 'LIN_lambda10': 25, 'SR_lambda10': 10, 'SR_seed201': 14, 'SR_seed202': 11}
+[select]
+SR {'equation': '(x1 + 0.6596991) / 0.7833236', 'weight': 119, 'selection_geomean': 21.258541872393227}
+LIN {'equation': '0.8442444673890045 + 1.2913133356294617 * x1', 'weight': 119, 'selection_geomean': 21.258541872393227}
+H2 {'equation': 'H2', 'weight': 150, 'selection_geomean': 21.258541872393227}
+H4 {'equation': 'H4', 'weight': 125, 'selection_geomean': 9.748299783897377}
+[quality]
+SR {'weight': 104, 'passed': True, 'history': [{'weight': 119, 'failures': 5}, {'weight': 114, 'failures': 1}, {'weight': 109, 'failures': 1}, {'weight': 104, 'failures': 0}]}
+LIN {'weight': 104, 'passed': False, 'history': [{'weight': 119, 'failures': 5}, {'weight': 114, 'failures': 1}, {'weight': 109, 'failures': 1}, {'weight': 104, 'failures': 1}]}
+H2 {'weight': 135, 'passed': False, 'history': [{'weight': 150, 'failures': 5}, {'weight': 145, 'failures': 1}, {'weight': 140, 'failures': 1}, {'weight': 135, 'failures': 1}]}
+H4 {'weight': 110, 'passed': False, 'history': [{'weight': 125, 'failures': 1}, {'weight': 120, 'failures': 1}, {'weight': 115, 'failures': 1}, {'weight': 110, 'failures': 1}]}
+[freeze]
+results/plan2/dryrun/model.json을 커밋한 뒤 'final'을 실행하세요.
+[final]
+{'problems': 678, 'failure_limit': 1, 'quality': {'SR': True, 'LIN': False}, 'unfinished': 0, 'R': 1.0025092619959475, 'ci95': [1.001366072534965, 1.0038830369901472], 'answer': '유보', 'conclusion': '선형식이 품질 조건에 미달해 비교 기준이 없으므로 RQ1을 유보한다.', 'selection_R': 1.0}
+[analyses]
+25행을 results/plan2/dryrun/analyses.csv에 저장했습니다.
+[timing]
+SR 596.5 us
+LIN 588.1 us
+H2_w1 564.7 us
+H2 568.1 us
+H4_w1 326.5 us
+H4 332.1 us
+[2026-12-28 08:39:12] 완료: 계획 동결 전 단계가 끝났습니다. 다음은 계획서에 max_evals를 적고 동결 커밋을 하는 일입니다.

@@ -1,0 +1,17 @@
+{
+  "problems": 678,
+  "failure_limit": 1,
+  "quality": {
+    "SR": true,
+    "LIN": false
+  },
+  "unfinished": 0,
+  "R": 1.0025092619959475,
+  "ci95": [
+    1.001366072534965,
+    1.0038830369901472
+  ],
+  "answer": "유보",
+  "conclusion": "선형식이 품질 조건에 미달해 비교 기준이 없으므로 RQ1을 유보한다.",
+  "selection_R": 1.0
+}

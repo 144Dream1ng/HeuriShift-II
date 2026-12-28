@@ -1,0 +1,9 @@
+complexity,pysr_loss,equation
+1,5.0266805,x3
+3,3.0587595,x3 + 1.0514059
+5,2.919508,(x1 + 0.65313154) * 1.2918758
+6,2.7692018,"max(x3 + logabs1(x2), 1.0263194)"
+8,2.6452537,"max(logabs1(x2) + x3, x1 + 1.0071428)"
+9,2.594313,(sqrtabs(x2 + x1) * logabs1(x3)) + 0.99448884
+12,2.5545866,"max((x3 + x1) * logabs1(logabs1(logabs1(x2))), x1) + 1.013751"
+13,2.551322,"max(x1, (x1 + x3) * square(logabs1(sqrtabs(logabs1(x2))))) + 1.0285048"

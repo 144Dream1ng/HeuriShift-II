@@ -17,7 +17,7 @@ py -3.12 -m venv .venv
 
 ### 리눅스 호스팅
 
-본실험은 호스팅에서 실행한다. 최소 코어 4개, 메모리 8GB와 **꺼도 지워지지 않는 디스크**가 필요하다. GPU는 쓰지 않는다. [run_hosting.sh](run_hosting.sh)가 갈 수 있는 단계까지 실행하고, 결과를 구글 드라이브에 올린 뒤 호스팅을 끈다.
+본실험은 호스팅에서 실행한다. 최소 코어 4개, 메모리 8GB와 **꺼도 지워지지 않는 디스크**가 필요하다. GPU는 쓰지 않는다. [run_hosting.sh](run_hosting.sh)가 갈 수 있는 단계까지 실행하고, 결과를 GitHub에 올린 뒤 호스팅을 끈다.
 
 **1. 설치** · [setup_hosting.sh](setup_hosting.sh)가 Python 패키지, rclone, Julia를 저장소 안의 `.venv`에 설치하고 테스트한다. 서버를 껐다 켜도 다시 설치할 필요가 없다. `python3.12`가 있는 x86_64 서버여야 한다.
 
@@ -25,7 +25,9 @@ py -3.12 -m venv .venv
 bash setup_hosting.sh
 ```
 
-**2. 구글 드라이브 연결** · `.venv/bin/rclone config`로 원격을 만든다. 이름은 `gdrive`, 종류는 `drive`, 권한(scope)은 rclone이 만든 파일만 다루는 `drive.file`로 한다. 호스팅에는 브라우저가 없으므로 자동 설정 질문에 `n`으로 답하고, 화면에 나오는 `rclone authorize` 명령을 [rclone](https://rclone.org/install/)과 브라우저가 있는 PC에서 실행해 나온 코드를 붙여 넣는다. 이 코드는 드라이브 접근 권한이므로 저장소에 넣지 않는다.
+**2. 결과를 보관할 곳** · 기본은 이 저장소의 `claude/hosting-results` 브랜치다. 지금 커밋에 `results/plan2/`와 `work/`를 얹은 커밋을 올리고, `main`과 코드 브랜치는 건드리지 않는다. 서버가 이 저장소에 쓸 수 있어야 하므로, 서버에서 만든 SSH 키를 저장소의 deploy key로 쓰기 권한과 함께 등록한다.
+
+구글 드라이브를 쓰려면 `.venv/bin/rclone config`로 원격 `gdrive`(종류 `drive`, 권한 `drive.file`)를 만들고 `DRIVE=gdrive:HeuriShift-II`를 앞에 붙여 실행한다. rclone의 공용 `client_id`는 신규 로그인이 막혀 있어 [직접 만든 client_id](https://rclone.org/drive/#making-your-own-client-id)가 필요하다.
 
 **3. 실행**
 
@@ -41,10 +43,10 @@ tail -f run.log
 | 첫 번째 | `dataset`(학습 퍼즐이 없을 때만), `verify`, `budget`, `dryrun` | 계획서에 `max_evals`를 적고 동결 커밋. 호스팅을 켜고 `git pull` 뒤 다시 실행 |
 | 두 번째 | `verify`, `generate`부터 `freeze`, 모델 동결 커밋, `final`, `analyses`, `timing` | 결과 확인 |
 
-- 드라이브의 `HeuriShift-II` 폴더에 `results/plan2/`와 `work/`를 올린다. 실행 중에는 15분마다, 끝나면 한 번 더 올리고 `results/plan2/`를 원본과 비교한다. 결과는 `work/hosting/status.txt`에 한 줄로, 전체 로그는 `run.log`에 있다.
+- 실행 중에는 15분마다, 끝나면 한 번 더 `results/plan2/`와 `work/`를 올리고 `results/plan2/`를 원본과 비교한다. 결과는 `work/hosting/status.txt`에 한 줄로, 전체 로그는 `work/hosting/run.log`에 있다. PC로 가져올 때는 `git fetch` 뒤 `git checkout origin/claude/hosting-results -- results/plan2`를 쓴다.
 - 단계가 실패해도 그때까지의 결과와 로그를 올리고 끈다. 다시 실행하면 끝난 단계와 PySR 실행은 건너뛴다.
-- 마지막 업로드가 여섯 번 실패하면 결과를 잃지 않도록 **끄지 않는다**. 시작 전 확인(드라이브, 종료 방법, 테스트)에서 멈춘 경우와 새로 실행한 단계가 없는 경우에도 끄지 않는다.
-- 두 번째 실행은 모델 동결을 호스팅에서 자동으로 커밋한다. `git config user.name`과 `user.email`을 미리 설정한다. GitHub에는 올리지 않는다. 커밋이 담긴 `work/hosting/repository.bundle`을 드라이브에서 받아 `git pull repository.bundle HEAD`로 가져온다.
+- 마지막 업로드가 여섯 번 실패하면 결과를 잃지 않도록 **끄지 않는다**. 결과가 네트워크 볼륨에 남는 Runpod에서는 끈다. 시작 전 확인(업로드, 종료 방법, 테스트)에서 멈춘 경우와 새로 실행한 단계가 없는 경우에는 어디서든 끄지 않는다.
+- 두 번째 실행은 모델 동결을 호스팅에서 자동으로 커밋한다. `git config user.name`과 `user.email`을 미리 설정한다. 이 커밋은 `claude/hosting-results`의 이력에 함께 올라간다. 같은 커밋이 `work/hosting/repository.bundle`에도 있다.
 - `shutdown`으로 끄지 못하거나 꺼도 요금이 계속 나오는 호스팅에서는 그 업체의 종료 명령을 `STOP_CMD="..."`로 앞에 붙인다. 컨테이너에서는 이 값이 없으면 시작하지 않는다. 끄지 않으려면 `STOP_CMD=true`로 실행한다.
 - `SR_JOBS`(기본 4)는 동시에 돌릴 PySR 수다. 하나당 메모리를 약 1.5GB 쓴다. `JOBS`(기본 4)는 탐색 스레드 수다.
 - 예산 실험은 예행연습 환경의 속도로 코어 하나에 2~10시간이다. 3,000,000단위 실행 하나는 약 30~40분이고, 그 도중에 끊기면 그 실행만 처음부터 다시 한다.
@@ -59,20 +61,19 @@ tail -f run.log
 | 이미지 | 기본값 `runpod/base:0.7.0-ubuntu2004`. Python 3.12가 들어 있다 |
 | 저장 공간 | 컨테이너 디스크 10GB, 네트워크 볼륨 20GB를 `/workspace`에 연결. **CPU Pod는 네트워크 볼륨이 없으면 끌 때 모든 파일이 지워진다** |
 
-서버의 터미널에서 차례로 실행한다. 이 저장소는 비공개라 `git clone`이 GitHub 토큰을 묻는다.
+서버의 터미널에서 차례로 실행한다. 이 저장소는 비공개라, `github_key.pub`의 내용을 저장소의 Settings → Deploy keys에 쓰기 권한과 함께 등록한 뒤 `git clone`을 실행한다.
 
 ```bash
 cd /workspace
-git clone -b claude/experiment-code https://github.com/144Dream1ng/HeuriShift-II.git
+ssh-keygen -t ed25519 -N '' -f github_key
+cat github_key.pub
+git clone -c core.sshCommand='ssh -i /workspace/github_key' -b claude/experiment-code git@github.com:144Dream1ng/HeuriShift-II.git
 cd HeuriShift-II
 bash setup_hosting.sh
-export RCLONE_CONFIG=/workspace/rclone.conf
-.venv/bin/rclone config
 SR_JOBS=10 JOBS=16 nohup bash run_hosting.sh > /dev/null 2>&1 &
 tail -f run.log
 ```
 
-- `RCLONE_CONFIG`는 드라이브 연결도 `/workspace`에 남기려고 설정한다.
 - 종료는 스크립트가 서버 안의 `RUNPOD_API_KEY`로 Runpod API를 불러서 한다. 이미지에 든 `runpodctl`은 1.14라 `pod stop` 명령이 없다. 끈 뒤에도 네트워크 볼륨 요금은 볼륨을 지울 때까지 나온다.
 
 ## 실행 순서

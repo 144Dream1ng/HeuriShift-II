@@ -41,4 +41,4 @@ print("PySR", pysr.__version__, "/ SymbolicRegression.jl",
 
 echo "[4/4] 테스트"
 .venv/bin/python -m pytest -q
-echo "설치를 마쳤습니다. 다음은 README의 '구글 드라이브 연결'입니다."
+echo "설치를 마쳤습니다. 다음은 README의 '결과를 보관할 곳'입니다."

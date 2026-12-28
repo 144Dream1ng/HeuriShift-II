@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 갈 수 있는 단계까지 실행하고, 결과를 구글 드라이브에 올린 뒤 호스팅을 끈다.
+# 갈 수 있는 단계까지 실행하고, 결과를 GitHub(또는 구글 드라이브)에 올린 뒤 호스팅을 끈다.
 #   계획 동결 전: dataset(학습 퍼즐이 없을 때만), verify, budget, dryrun
 #   계획 동결 뒤: verify, generate, train, select, quality, freeze, 모델 동결 커밋, final, analyses, timing
 # 다시 실행하면 끝난 단계를 건너뛴다. 설정 방법은 README.md의 '리눅스 호스팅'에 있다.
@@ -7,7 +7,8 @@ set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
 PY=${PY:-.venv/bin/python}
-DRIVE=${DRIVE:-gdrive:HeuriShift-II}    # rclone 원격 이름:폴더
+BRANCH=${BRANCH:-claude/hosting-results}  # 결과를 올릴 GitHub 브랜치
+DRIVE=${DRIVE:-}                        # 'gdrive:폴더'처럼 rclone 원격을 적으면 GitHub 대신 거기에 올린다
 JOBS=${JOBS:-4}                         # 탐색 스레드 수
 SR_JOBS=${SR_JOBS:-4}                   # PySR 프로세스 수, 하나당 메모리 약 1.5GB
 STOP_CMD=${STOP_CMD:-}                  # 호스팅을 끄는 명령. 비우면 shutdown, 끄지 않으려면 true
@@ -25,17 +26,47 @@ fi
 R=results/plan2
 H=work/hosting                          # 로그, 상태, 저장소 묶음
 LOCK=${TMPDIR:-/tmp}/heurishift2        # 네트워크 디스크를 피해 로컬에 둔다
+SENT=refs/hosting/sent                  # 마지막으로 올린 커밋
 CURRENT=준비
 RAN=0
 
 say() { echo "[$(date '+%F %T')] $*"; }
 die() { say "시작하지 않았습니다. $*"; exit 1; }     # 호스팅은 켜 둔다
 
+publish() {                             # 지금 커밋에 결과와 work를 얹어 BRANCH에 올린다. 작업 폴더의 커밋은 그대로 둔다
+    local -x GIT_INDEX_FILE=$LOCK.index
+    local old tree new
+    old=$(git rev-parse -q --verify "$SENT")
+    rm -f "$GIT_INDEX_FILE" "$GIT_INDEX_FILE.lock"
+    git read-tree HEAD && git add -f -- "$R" work && tree=$(git write-tree) || return 1
+    new=$(git -c user.name=hosting -c user.email=hosting@localhost commit-tree "$tree" \
+        ${old:+-p "$old"} -p HEAD -m "호스팅 결과 $(date '+%F %T')") || return 1
+    git push -q origin "$new:refs/heads/$BRANCH" && git update-ref "$SENT" "$new"
+}
+
 upload() (                              # 한 번에 하나만 올린다
     flock 8
     cp -f run.log "$H/run.log"
-    rclone copy "$R" "$DRIVE/$R" && rclone copy work "$DRIVE/work"
+    if [ -n "$DRIVE" ]; then
+        rclone copy "$R" "$DRIVE/$R" && rclone copy work "$DRIVE/work"
+    else
+        publish
+    fi
 ) 8>"$LOCK.upload"
+
+uploaded() {                            # 올린 결과가 여기 있는 결과와 같은지 확인한다
+    if [ -n "$DRIVE" ]; then
+        rclone check --one-way "$R" "$DRIVE/$R"
+        return
+    fi
+    git fetch -q origin "+refs/heads/$BRANCH:$SENT.check" &&
+        [ "$(git rev-parse "$SENT.check")" = "$(git rev-parse "$SENT")" ] &&
+        find "$R" -type f | LC_ALL=C sort >"$LOCK.files" &&
+        git hash-object --no-filters --stdin-paths <"$LOCK.files" | paste - "$LOCK.files" >"$LOCK.here" &&
+        git -c core.quotePath=false ls-tree -r "$SENT.check" -- "$R" |
+            sed 's/^[^ ]* [^ ]* //' | LC_ALL=C sort -k2 >"$LOCK.there" &&
+        [ -s "$LOCK.here" ] && cmp -s "$LOCK.here" "$LOCK.there"
+}
 
 stage() {                               # stage <완료를 뜻하는 파일 또는 ''> <단계> [옵션]
     local finished=$1
@@ -87,8 +118,13 @@ flock -n 9 || die "이미 실행 중입니다."
 
 # ---- 시작하기 전에 확인 ----
 [ -x "$PY" ] || die "$PY 이 없습니다. 'bash setup_hosting.sh'를 먼저 실행하세요."
-command -v rclone >/dev/null || die "rclone이 없습니다. 'bash setup_hosting.sh'를 먼저 실행하세요."
-rclone mkdir "$DRIVE" || die "구글 드라이브($DRIVE)에 쓸 수 없습니다. 'rclone config'를 확인하세요."
+if [ -n "$DRIVE" ]; then
+    command -v rclone >/dev/null || die "rclone이 없습니다. 'bash setup_hosting.sh'를 먼저 실행하세요."
+    rclone mkdir "$DRIVE" || die "구글 드라이브($DRIVE)에 쓸 수 없습니다. 'rclone config'를 확인하세요."
+else
+    git fetch -q origin "+refs/heads/$BRANCH:$SENT" 2>/dev/null    # 처음에는 브랜치가 없다
+    upload && uploaded || die "GitHub의 $BRANCH 브랜치에 쓸 수 없습니다. 저장소 열쇠를 확인하세요."
+fi
 if [ -n "${RUNPOD_POD_ID:-}" ]; then     # Runpod은 끌 때 /workspace 밖을 지운다
     case $PWD in /workspace/*) ;; *) die "Runpod에서는 저장소를 /workspace 안에 받아야 합니다." ;; esac
     mountpoint -q /workspace || die "/workspace에 네트워크 볼륨이 없습니다. 끄면 결과가 지워집니다."
@@ -143,8 +179,8 @@ echo "[$(date '+%F %T')] $result" >"$H/status.txt"
 
 # ---- 업로드와 종료 ----
 for attempt in 1 2 3 4 5 6; do
-    if upload && rclone check --one-way "$R" "$DRIVE/$R"; then
-        say "업로드를 확인했습니다: $DRIVE"
+    if upload && uploaded; then
+        say "업로드를 확인했습니다: ${DRIVE:-GitHub $BRANCH}"
         if [ "$RAN" = 0 ] && [ "${result%%:*}" = 완료 ]; then
             say "새로 실행한 단계가 없어 호스팅을 켜 둡니다."
             exit 0
@@ -157,5 +193,10 @@ for attempt in 1 2 3 4 5 6; do
     say "업로드 실패 ($attempt/6)"
     [ "$attempt" = 6 ] || sleep "$UPLOAD_RETRY"
 done
-say "결과를 올리지 못해 호스팅을 켜 둡니다. 결과를 옮긴 뒤 직접 끄세요."
+if [ -n "${RUNPOD_POD_ID:-}" ]; then
+    say "결과를 올리지 못했습니다. 네트워크 볼륨에는 남아 있으므로 서버를 끕니다."
+    bash -c "$STOP_CMD" || say "종료 명령이 실패했습니다. 호스팅을 직접 끄세요."
+else
+    say "결과를 올리지 못해 호스팅을 켜 둡니다. 결과를 옮긴 뒤 직접 끄세요."
+fi
 exit 1

@@ -1,0 +1,11 @@
+{
+  "penalty": 1,
+  "seed": 105,
+  "max_evals": 300000,
+  "used_evals": 300016.5452950868,
+  "seconds": 254.3,
+  "pysr": "2.7.3",
+  "backend": "2.7.2",
+  "julia": "1.11.9",
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+}

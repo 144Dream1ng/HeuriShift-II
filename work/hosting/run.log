@@ -1,0 +1,88 @@
+remote: 
+remote: Create a pull request for 'claude/hosting-results' on GitHub by visiting:        
+remote:      https://github.com/144Dream1ng/HeuriShift-II/pull/new/claude/hosting-results        
+remote: 
+sssssssssss............................................................. [ 86%]
+...........                                                              [100%]
+72 passed, 11 skipped in 10.19s
+[2026-12-28 08:12:25] 준비를 마쳤습니다. 끝나면 'curl -fsS -m 30 --retry 5 --retry-connrefused -o /dev/null -H "Authorization: Bearer $RUNPOD_API_KEY" -H 'Content-Type: application/json' -d '{"action":"stop"}' https://api.runpod.io/v2/pods/bbvwnf45etw8ys/action'로 호스팅을 끕니다.
+[2026-12-28 08:12:25] 이미 끝난 단계: dataset
+[2026-12-28 08:12:25] 시작: verify
+train: 85/4000
+train: 175/4000
+train: 255/4000
+train: 335/4000
+train: 410/4000
+train: 498/4000
+train: 580/4000
+train: 665/4000
+train: 753/4000
+train: 834/4000
+train: 920/4000
+train: 1004/4000
+train: 1080/4000
+train: 1151/4000
+train: 1224/4000
+train: 1303/4000
+train: 1385/4000
+train: 1470/4000
+train: 1547/4000
+train: 1630/4000
+train: 1711/4000
+train: 1791/4000
+train: 1871/4000
+train: 1967/4000
+train: 2050/4000
+train: 2134/4000
+train: 2215/4000
+train: 2286/4000
+train: 2364/4000
+train: 2435/4000
+train: 2519/4000
+train: 2592/4000
+train: 2666/4000
+train: 2759/4000
+train: 2832/4000
+train: 2923/4000
+train: 3001/4000
+train: 3079/4000
+train: 3162/4000
+train: 3244/4000
+train: 3336/4000
+train: 3415/4000
+train: 3493/4000
+train: 3579/4000
+train: 3648/4000
+train: 3726/4000
+train: 3793/4000
+train: 3866/4000
+train: 3949/4000
+train: 4000/4000
+예행연습 재현: 250/678
+예행연습 재현: 500/678
+{'passed': True, 'training_rows': 159631, 'training_sha256': '1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06', 'rehearsal_training_rows': 152756, 'rehearsal_training_sha256': '128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d', 'largest_linear_loss_difference': 4.924581002985207e-07, 'rehearsal_searches': 1485, 'identical_rows': 1485, 'max_expansions': 40092}
+[2026-12-28 08:13:27] 시작: budget
+0 of 30 runs already done
+[juliapkg] Waiting for lock on /workspace/HeuriShift-II/.venv/julia_env/lock.pid to be freed. This normally means that another process is resolving. If you know that no other process is resolving, delete this file to proceed.
+[juliapkg] Waiting for lock on /workspace/HeuriShift-II/.venv/julia_env/lock.pid to be freed. This normally means that another process is resolving. If you know that no other process is resolving, delete this file to proceed.
+[juliapkg] Waiting for lock on /workspace/HeuriShift-II/.venv/julia_env/lock.pid to be freed. This normally means that another process is resolving. If you know that no other process is resolving, delete this file to proceed.
+l1_e100000_s104: 100026 evals, 72.1 s
+l1_e100000_s102: 100022 evals, 73.0 s
+l1_e100000_s105: 100001 evals, 86.5 s
+l10_e100000_s103: 100007 evals, 87.5 s
+l1_e100000_s103: 100022 evals, 87.8 s
+l10_e100000_s101: 100003 evals, 94.8 s
+l1_e100000_s101: 100001 evals, 96.3 s
+l10_e100000_s102: 100038 evals, 103.9 s
+l10_e100000_s104: 100027 evals, 118.9 s
+l10_e100000_s105: 100037 evals, 123.7 s
+l1_e300000_s104: 300029 evals, 152.6 s
+l10_e300000_s103: 300009 evals, 177.1 s
+l1_e300000_s102: 300036 evals, 194.2 s
+l10_e300000_s101: 300008 evals, 191.8 s
+l1_e300000_s103: 300020 evals, 205.3 s
+l10_e300000_s102: 300014 evals, 203.6 s
+l1_e300000_s105: 300017 evals, 254.3 s
+l1_e300000_s101: 300018 evals, 253.6 s
+l10_e300000_s104: 300035 evals, 254.5 s
+l10_e300000_s105: 300022 evals, 265.8 s

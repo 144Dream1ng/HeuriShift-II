@@ -329,6 +329,20 @@ def check_paths(problems, method, weight, runs):
             raise RuntimeError(f"invalid path for component {p.seed}")
 
 
+def judge(methods, runs, limit):
+    """Section 2. A method without any formula of selection quality fails the quality step."""
+    ok = {m: m in runs and bool(methods[m]["quality_passed"] and runs[m].failed.sum() <= limit)
+          for m in MAIN_GROUPS}
+    unfinished = int(sum(runs[m].unfinished.sum() for m in MAIN_GROUPS if m in runs))
+    result, low, high = dict(failure_limit=limit, quality=ok, unfinished=unfinished), None, None
+    if all(m in runs for m in MAIN_GROUPS):
+        r, low, high = verdict.bootstrap(runs["SR"].log_expanded-runs["LIN"].log_expanded)
+        result |= dict(R=r, ci95=[low, high])
+    result["answer"], result["conclusion"] = verdict.decide(ok["SR"], ok["LIN"], low, high,
+                                                            unfinished)
+    return result
+
+
 def final(profile):
     """The decision. Runs once."""
     methods, problems = frozen(profile, "final")
@@ -342,26 +356,13 @@ def final(profile):
     base = runs.get("LIN")
     data.write_csv(profile.path("final_summary.csv"),
                    [summarize(name, r, *table[name], base) for name, r in runs.items()])
-    result = dict(problems=len(problems))
-    if all(m in runs for m in MAIN_GROUPS):
-        for m in MAIN_GROUPS:
+    for m in MAIN_GROUPS:
+        if m in runs:
             check_paths(problems, *table[m], runs[m])
-        limit = C.FINAL_FAILURES if profile.main else verdict.failure_limit(len(problems))
-        ok = {m: bool(methods[m]["quality_passed"] and runs[m].failed.sum() <= limit)
-              for m in MAIN_GROUPS}
-        ratio = runs["SR"].log_expanded-runs["LIN"].log_expanded
-        r, low, high = verdict.bootstrap(ratio)
-        unfinished = int(sum(runs[m].unfinished.sum() for m in MAIN_GROUPS))
-        result |= dict(failure_limit=limit, quality=ok, R=r, ci95=[low, high],
-                       unfinished=unfinished,
-                       selection_R=data.read_json(profile.path("selected.json"))["selection_R"])
-    else:                               # a method had no weight that kept the quality
-        ok = {m: m in runs for m in MAIN_GROUPS}
-        low = high = np.nan
-        unfinished = 0
-        result |= dict(quality=ok)
-    result["answer"], result["conclusion"] = verdict.decide(ok["SR"], ok["LIN"], low, high,
-                                                            unfinished)
+    limit = C.FINAL_FAILURES if profile.main else verdict.failure_limit(len(problems))
+    result = dict(problems=len(problems), **judge(methods, runs, limit))
+    if "R" in result:
+        result["selection_R"] = data.read_json(profile.path("selected.json"))["selection_R"]
     data.write_json(out, result)
     print(result)
 

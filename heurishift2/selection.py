@@ -16,7 +16,7 @@ def allowed_failures(problems):
 def best_weight(runs, weights, allowed):
     """Rule 2 for one formula: fewest expansions among weights with acceptable quality.
 
-    The plan does not name a tie-break; the smaller, more conservative weight is used."""
+    Ties go to the smaller, more conservative weight."""
     failures, score = runs.failed.sum(-1), runs.log_expanded.mean(-1)
     valid = [k for k in range(len(weights)) if failures[k] <= allowed]
     return min(valid, key=lambda k: (score[k], weights[k])) if valid else None

@@ -49,6 +49,6 @@ FINAL_FAILURES = 62                     # of 8,000
 MARGIN = 0.9
 BOOTSTRAP_SEED, BOOTSTRAP_DRAWS = 9100005, 20_000
 
-# Not fixed by the plan yet. Listed in README.md; settle these before freezing.
-SEED_BOOTSTRAP_SEED = 9100006           # section 6, joint component and SR-seed resampling
+# Section 6: secondary analyses
+SEED_BOOTSTRAP_SEED = 9100006           # joint component and SR-seed resampling
 TIMING_SEED, TIMING_REPEATS = 9100007, 5

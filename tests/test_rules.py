@@ -149,6 +149,28 @@ def test_comparison_is_blank_without_a_linear_formula():
     assert row["R_vs_linear"] == row["wins"] == ""
 
 
+@pytest.mark.parametrize("sr, lin, answer", [      # None: no formula, else quality_passed
+    (None, True, "입증되지 않음"), (None, False, "유보"), (True, None, "유보"),
+    (None, None, "유보"), (False, True, "입증되지 않음"), (True, False, "유보"),
+    (True, True, "아니요"),
+])
+def test_verdict_when_a_method_is_missing_or_fails(sr, lin, answer):
+    passed = {m: q for m, q in (("SR", sr), ("LIN", lin)) if q is not None}
+    n = 400
+    run = search.Runs(np.zeros(n, np.int8), np.arange(n)+5, np.full(n, 2), np.full(n, 2))
+    result = stages.judge({m: dict(quality_passed=q) for m, q in passed.items()},
+                          dict.fromkeys(passed, run), 0)
+    assert result["answer"] == answer
+    assert ("R" in result) == (len(passed) == 2)
+
+
+def test_unfinished_search_holds_the_verdict_even_without_sr():
+    run = search.Runs(np.array([0, kernel.LIMIT], np.int8), np.array([3, 4]), np.array([2, -1]),
+                      np.array([2, 2]))
+    result = stages.judge(dict(SR=None, LIN=dict(quality_passed=True)), dict(LIN=run), 1)
+    assert result["answer"] == "유보" and result["unfinished"] == 1
+
+
 # ---- section 8 ----
 
 def test_plan_status():

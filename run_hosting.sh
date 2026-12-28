@@ -92,9 +92,12 @@ rclone mkdir "$DRIVE" || die "구글 드라이브($DRIVE)에 쓸 수 없습니�
 if [ -n "${RUNPOD_POD_ID:-}" ]; then     # Runpod은 끌 때 /workspace 밖을 지운다
     case $PWD in /workspace/*) ;; *) die "Runpod에서는 저장소를 /workspace 안에 받아야 합니다." ;; esac
     mountpoint -q /workspace || die "/workspace에 네트워크 볼륨이 없습니다. 끄면 결과가 지워집니다."
-    if [ -z "$STOP_CMD" ]; then
-        runpodctl pod get "$RUNPOD_POD_ID" >/dev/null || die "runpodctl을 쓸 수 없습니다. 종료 명령을 STOP_CMD에 넣으세요."
-        STOP_CMD="runpodctl pod stop $RUNPOD_POD_ID"
+    if [ -z "$STOP_CMD" ]; then          # runpodctl은 이미지마다 명령이 달라 API를 직접 부른다
+        api=https://api.runpod.io/v2/pods/$RUNPOD_POD_ID
+        curl -fsS -m 30 -o /dev/null -H "Authorization: Bearer ${RUNPOD_API_KEY:-}" "$api" ||
+            die "Runpod API를 쓸 수 없습니다. 종료 명령을 STOP_CMD에 넣으세요."
+        # 열쇠는 로그에 남지 않게 실행할 때 읽는다.
+        STOP_CMD="curl -fsS -m 30 --retry 5 --retry-connrefused -o /dev/null -H \"Authorization: Bearer \$RUNPOD_API_KEY\" -H 'Content-Type: application/json' -d '{\"action\":\"stop\"}' $api/action"
     fi
 elif [ -z "$STOP_CMD" ]; then
     [ -d /run/systemd/system ] || die "컨테이너에서는 shutdown으로 꺼지지 않습니다. 호스팅의 종료 명령을 STOP_CMD에 넣으세요."

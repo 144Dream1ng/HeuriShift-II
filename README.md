@@ -73,7 +73,7 @@ tail -f run.log
 ```
 
 - `RCLONE_CONFIG`는 드라이브 연결도 `/workspace`에 남기려고 설정한다.
-- 종료 명령은 스크립트가 `runpodctl pod stop`으로 정한다. 끈 뒤에도 네트워크 볼륨 요금은 볼륨을 지울 때까지 나온다.
+- 종료는 스크립트가 서버 안의 `RUNPOD_API_KEY`로 Runpod API를 불러서 한다. 이미지에 든 `runpodctl`은 1.14라 `pod stop` 명령이 없다. 끈 뒤에도 네트워크 볼륨 요금은 볼륨을 지울 때까지 나온다.
 
 ## 실행 순서
 

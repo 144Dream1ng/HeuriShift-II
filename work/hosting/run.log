@@ -134,3 +134,298 @@ H4 332.1 us
 [2026-12-28 08:39:12] 완료: 계획 동결 전 단계가 끝났습니다. 다음은 계획서에 max_evals를 적고 동결 커밋을 하는 일입니다.
 [2026-12-28 08:39:23] 업로드를 확인했습니다: GitHub claude/hosting-results
 [2026-12-28 08:39:23] 120초 뒤 호스팅을 끕니다. 취소하려면 이 스크립트를 멈추세요.
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 31.53s
+[2026-12-28 09:14:24] 준비를 마쳤습니다. 끝나면 'curl -fsS -m 30 --retry 5 --retry-connrefused -o /dev/null -H "Authorization: Bearer $RUNPOD_API_KEY" -H 'Content-Type: application/json' -d '{"action":"stop"}' https://api.runpod.io/v2/pods/cuath9lh03lfp4/action'로 호스팅을 끕니다.
+[2026-12-28 09:14:24] 시작: verify
+train: 85/4000
+train: 175/4000
+train: 255/4000
+train: 335/4000
+train: 410/4000
+train: 498/4000
+train: 580/4000
+train: 665/4000
+train: 753/4000
+train: 834/4000
+train: 920/4000
+train: 1004/4000
+train: 1080/4000
+train: 1151/4000
+train: 1224/4000
+train: 1303/4000
+train: 1385/4000
+train: 1470/4000
+train: 1547/4000
+train: 1630/4000
+train: 1711/4000
+train: 1791/4000
+train: 1871/4000
+train: 1967/4000
+train: 2050/4000
+train: 2134/4000
+train: 2215/4000
+train: 2286/4000
+train: 2364/4000
+train: 2435/4000
+train: 2519/4000
+train: 2592/4000
+train: 2666/4000
+train: 2759/4000
+train: 2832/4000
+train: 2923/4000
+train: 3001/4000
+train: 3079/4000
+train: 3162/4000
+train: 3244/4000
+train: 3336/4000
+train: 3415/4000
+train: 3493/4000
+train: 3579/4000
+train: 3648/4000
+train: 3726/4000
+train: 3793/4000
+train: 3866/4000
+train: 3949/4000
+train: 4000/4000
+예행연습 재현: 250/678
+예행연습 재현: 500/678
+{'passed': True, 'training_rows': 159631, 'training_sha256': '1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06', 'rehearsal_training_rows': 152756, 'rehearsal_training_sha256': '128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d', 'largest_linear_loss_difference': 4.924581002985207e-07, 'rehearsal_searches': 1485, 'identical_rows': 1485, 'max_expansions': 40092}
+[2026-12-28 09:15:12] 시작: generate
+select: 72/2000
+select: 150/2000
+select: 221/2000
+select: 287/2000
+select: 370/2000
+select: 438/2000
+select: 520/2000
+select: 618/2000
+select: 701/2000
+select: 778/2000
+select: 853/2000
+select: 927/2000
+select: 1015/2000
+select: 1106/2000
+select: 1178/2000
+select: 1253/2000
+select: 1334/2000
+select: 1404/2000
+select: 1489/2000
+select: 1578/2000
+select: 1645/2000
+select: 1714/2000
+select: 1804/2000
+select: 1869/2000
+select: 1944/2000
+select: 2000/2000
+quality: 83/2000
+quality: 155/2000
+quality: 220/2000
+quality: 303/2000
+quality: 373/2000
+quality: 448/2000
+quality: 517/2000
+quality: 592/2000
+quality: 661/2000
+quality: 735/2000
+quality: 822/2000
+quality: 913/2000
+quality: 1005/2000
+quality: 1091/2000
+quality: 1174/2000
+quality: 1252/2000
+quality: 1322/2000
+quality: 1393/2000
+quality: 1462/2000
+quality: 1538/2000
+quality: 1612/2000
+quality: 1682/2000
+quality: 1760/2000
+quality: 1835/2000
+quality: 1915/2000
+quality: 1976/2000
+quality: 2000/2000
+final: 77/8000
+final: 161/8000
+final: 224/8000
+final: 296/8000
+final: 370/8000
+final: 434/8000
+final: 510/8000
+final: 573/8000
+final: 657/8000
+final: 726/8000
+final: 816/8000
+final: 894/8000
+final: 969/8000
+final: 1047/8000
+final: 1127/8000
+final: 1199/8000
+final: 1270/8000
+final: 1336/8000
+final: 1410/8000
+final: 1481/8000
+final: 1565/8000
+final: 1634/8000
+final: 1710/8000
+final: 1782/8000
+final: 1856/8000
+final: 1931/8000
+final: 2007/8000
+final: 2084/8000
+final: 2149/8000
+final: 2217/8000
+final: 2283/8000
+final: 2350/8000
+final: 2423/8000
+final: 2504/8000
+final: 2596/8000
+final: 2676/8000
+final: 2742/8000
+final: 2807/8000
+final: 2886/8000
+final: 2964/8000
+final: 3028/8000
+final: 3095/8000
+final: 3170/8000
+final: 3243/8000
+final: 3308/8000
+final: 3374/8000
+final: 3429/8000
+final: 3504/8000
+final: 3581/8000
+final: 3650/8000
+final: 3719/8000
+final: 3791/8000
+final: 3866/8000
+final: 3936/8000
+final: 4000/8000
+final: 4076/8000
+final: 4150/8000
+final: 4233/8000
+final: 4305/8000
+final: 4373/8000
+final: 4430/8000
+final: 4495/8000
+final: 4563/8000
+final: 4629/8000
+final: 4690/8000
+final: 4761/8000
+final: 4836/8000
+final: 4916/8000
+final: 4987/8000
+final: 5052/8000
+final: 5112/8000
+final: 5182/8000
+final: 5252/8000
+final: 5317/8000
+final: 5387/8000
+final: 5455/8000
+final: 5517/8000
+final: 5572/8000
+final: 5648/8000
+final: 5721/8000
+final: 5793/8000
+final: 5866/8000
+final: 5935/8000
+final: 5991/8000
+final: 6054/8000
+final: 6133/8000
+final: 6200/8000
+final: 6269/8000
+final: 6341/8000
+final: 6411/8000
+final: 6470/8000
+final: 6543/8000
+final: 6626/8000
+final: 6695/8000
+final: 6767/8000
+final: 6833/8000
+final: 6890/8000
+final: 6968/8000
+final: 7028/8000
+final: 7089/8000
+final: 7173/8000
+final: 7254/8000
+final: 7319/8000
+final: 7388/8000
+final: 7451/8000
+final: 7528/8000
+final: 7590/8000
+final: 7654/8000
+final: 7722/8000
+final: 7782/8000
+final: 7836/8000
+final: 7907/8000
+final: 7982/8000
+final: 8000/8000
+external: 52/1000
+external: 105/1000
+external: 153/1000
+external: 212/1000
+external: 268/1000
+external: 341/1000
+external: 405/1000
+external: 465/1000
+external: 526/1000
+external: 583/1000
+external: 646/1000
+external: 696/1000
+external: 755/1000
+external: 792/1000
+external: 851/1000
+external: 903/1000
+external: 952/1000
+external: 1000/1000
+{'select': 2000, 'quality': 2000, 'final': 8000, 'external': 1000}
+[2026-12-28 09:16:37] 시작: train
+0 of 20 runs already done
+[juliapkg] Waiting for lock on /workspace/HeuriShift-II/.venv/julia_env/lock.pid to be freed. This normally means that another process is resolving. If you know that no other process is resolving, delete this file to proceed.
+[juliapkg] Waiting for lock on /workspace/HeuriShift-II/.venv/julia_env/lock.pid to be freed. This normally means that another process is resolving. If you know that no other process is resolving, delete this file to proceed.
+l1_e100000_s208: 100039 evals, 70.9 s
+l1_e100000_s210: 100002 evals, 76.7 s
+l1_e100000_s205: 100040 evals, 77.8 s
+l1_e100000_s203: 100028 evals, 78.4 s
+l1_e100000_s204: 100000 evals, 86.9 s
+l1_e100000_s207: 100024 evals, 88.8 s
+l1_e100000_s201: 100016 evals, 98.2 s
+l1_e100000_s209: 100022 evals, 103.8 s
+l1_e100000_s206: 100023 evals, 111.8 s
+l1_e100000_s202: 100032 evals, 133.0 s
+l10_e100000_s203: 100011 evals, 59.1 s
+l10_e100000_s210: 100033 evals, 63.3 s
+l10_e100000_s205: 100002 evals, 78.4 s
+l10_e100000_s207: 100023 evals, 68.2 s
+l10_e100000_s201: 100028 evals, 66.1 s
+l10_e100000_s208: 100020 evals, 102.7 s
+l10_e100000_s206: 100011 evals, 65.2 s
+l10_e100000_s209: 100027 evals, 78.0 s
+l10_e100000_s204: 100031 evals, 112.9 s
+l10_e100000_s202: 100002 evals, 92.5 s
+{'LIN': 50, 'SR': 50, 'LIN_lambda1': 25, 'SR_lambda1': 25, 'LIN_lambda10': 25, 'SR_lambda10': 25, 'SR_seed201': 17, 'SR_seed202': 19, 'SR_seed203': 18, 'SR_seed204': 18, 'SR_seed205': 19, 'SR_seed206': 17, 'SR_seed207': 18, 'SR_seed208': 18, 'SR_seed209': 17, 'SR_seed210': 19}
+[2026-12-28 09:22:15] 시작: select
+선택: 250/2000
+선택: 500/2000
+선택: 750/2000
+선택: 1000/2000
+선택: 1250/2000
+선택: 1500/2000
+선택: 1750/2000
+선택: 2000/2000
+SR {'equation': 'logabs1(max(x2, 1.7419202)) + min(x3, x1 * 1.4218881)', 'weight': 101, 'selection_geomean': 51.49609279810858}
+LIN {'equation': '0.7729219225680869 + 0.5771232287402615 * x1 + 0.1549752985148728 * x2 + 0.5193123616325505 * x3', 'weight': 101, 'selection_geomean': 53.24829570125553}
+H2 {'equation': 'H2', 'weight': 100, 'selection_geomean': 62.21271141055263}
+H4 {'equation': 'H4', 'weight': 91, 'selection_geomean': 47.60233679776947}
+[2026-12-28 09:24:03] 시작: quality
+SR {'weight': 101, 'passed': True, 'history': [{'weight': 101, 'failures': 6}]}
+LIN {'weight': 101, 'passed': True, 'history': [{'weight': 101, 'failures': 6}]}
+H2 {'weight': 100, 'passed': True, 'history': [{'weight': 100, 'failures': 0}]}
+H4 {'weight': 91, 'passed': True, 'history': [{'weight': 91, 'failures': 0}]}
+[2026-12-28 09:24:31] 시작: freeze
+results/plan2/main/model.json을 커밋한 뒤 'final'을 실행하세요.
+[2026-12-28 09:24:54] 시작: final
+{'problems': 8000, 'failure_limit': 62, 'quality': {'SR': True, 'LIN': True}, 'unfinished': 0, 'R': 0.969235553505234, 'ci95': [0.9668206270825038, 0.9716171888609282], 'answer': '아니요', 'conclusion': 'SR 수식은 선형식보다 확장 수를 10% 이상 줄이지 못했다. SR의 확장 수가 더 적었지만 차이는 10% 미만이다.', 'selection_R': 0.9670937279762434}
+[2026-12-28 09:25:31] 시작: analyses
+33행을 results/plan2/main/analyses.csv에 저장했습니다.
+[2026-12-28 09:26:13] 시작: timing

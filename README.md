@@ -13,24 +13,19 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m heurishift2 verify
 ```
 
-`verify`는 1편의 고정 커밋을 `external/`에 내려받고, 학습 자료와 예행연습 표를 다시 계산해 기록과 비교한다.
+`verify`는 1편의 고정 커밋을 `external/`에 내려받고, 학습 퍼즐 4,000개와 예행연습 표를 다시 만들어 기록과 비교한다.
 
 ### 리눅스 호스팅
 
 본실험은 호스팅에서 실행한다. 최소 코어 4개, 메모리 8GB와 **꺼도 지워지지 않는 디스크**가 필요하다. GPU는 쓰지 않는다. [run_hosting.sh](run_hosting.sh)가 갈 수 있는 단계까지 실행하고, 결과를 구글 드라이브에 올린 뒤 호스팅을 끈다.
 
-**1. 설치**
+**1. 설치** · [setup_hosting.sh](setup_hosting.sh)가 Python 패키지, rclone, Julia를 저장소 안의 `.venv`에 설치하고 테스트한다. 서버를 껐다 켜도 다시 설치할 필요가 없다. `python3.12`가 있는 x86_64 서버여야 한다.
 
 ```bash
-export JULIA_DEPOT_PATH="$PWD/.venv/julia_depot:"
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -c "import pysr"
+bash setup_hosting.sh
 ```
 
-마지막 줄은 Julia를 미리 설치한다. 첫 줄은 Julia 패키지를 가상환경 안에 두어, 호스팅을 껐다 켜도 다시 받지 않게 한다.
-
-**2. 구글 드라이브 연결** · [rclone](https://rclone.org/install/)을 설치하고 `rclone config`로 원격을 만든다. 이름은 `gdrive`, 종류는 `drive`, 권한(scope)은 rclone이 만든 파일만 다루는 `drive.file`로 한다. 호스팅에는 브라우저가 없으므로 자동 설정 질문에 `n`으로 답하고, 화면에 나오는 `rclone authorize` 명령을 브라우저가 있는 PC에서 실행해 나온 코드를 붙여 넣는다. 이 코드는 드라이브 접근 권한이므로 저장소에 넣지 않는다.
+**2. 구글 드라이브 연결** · `.venv/bin/rclone config`로 원격을 만든다. 이름은 `gdrive`, 종류는 `drive`, 권한(scope)은 rclone이 만든 파일만 다루는 `drive.file`로 한다. 호스팅에는 브라우저가 없으므로 자동 설정 질문에 `n`으로 답하고, 화면에 나오는 `rclone authorize` 명령을 [rclone](https://rclone.org/install/)과 브라우저가 있는 PC에서 실행해 나온 코드를 붙여 넣는다. 이 코드는 드라이브 접근 권한이므로 저장소에 넣지 않는다.
 
 **3. 실행**
 
@@ -43,7 +38,7 @@ tail -f run.log
 
 | 실행 | 단계 | 끝난 뒤 할 일 |
 |---|---|---|
-| 첫 번째 | `verify`, `budget`, `dryrun` | 계획서에 `max_evals`를 적고 동결 커밋. 호스팅을 켜고 `git pull` 뒤 다시 실행 |
+| 첫 번째 | `dataset`(학습 퍼즐이 없을 때만), `verify`, `budget`, `dryrun` | 계획서에 `max_evals`를 적고 동결 커밋. 호스팅을 켜고 `git pull` 뒤 다시 실행 |
 | 두 번째 | `verify`, `generate`부터 `freeze`, 모델 동결 커밋, `final`, `analyses`, `timing` | 결과 확인 |
 
 - 드라이브의 `HeuriShift-II` 폴더에 `results/plan2/`와 `work/`를 올린다. 실행 중에는 15분마다, 끝나면 한 번 더 올리고 `results/plan2/`를 원본과 비교한다. 결과는 `work/hosting/status.txt`에 한 줄로, 전체 로그는 `run.log`에 있다.
@@ -60,13 +55,24 @@ tail -f run.log
 
 | 항목 | 값 |
 |---|---|
-| 서버 | CPU Pod, 16 vCPU, 메모리 64GB (3 GHz General Purpose) |
-| 이미지 | `runpod/base:3.1.1-ubuntu2404`. Python 3.12가 들어 있다 |
-| 저장 공간 | 네트워크 볼륨 20GB를 `/workspace`에 연결. **CPU Pod는 네트워크 볼륨이 없으면 끌 때 모든 파일이 지워진다** |
-| 실행 | `SR_JOBS=10 JOBS=16 nohup bash run_hosting.sh > /dev/null 2>&1 &` |
+| 서버 | CPU Pod, 5 GHz, 16 vCPU, 메모리 32GB |
+| 이미지 | 기본값 `runpod/base:0.7.0-ubuntu2004`. Python 3.12가 들어 있다 |
+| 저장 공간 | 컨테이너 디스크 10GB, 네트워크 볼륨 20GB를 `/workspace`에 연결. **CPU Pod는 네트워크 볼륨이 없으면 끌 때 모든 파일이 지워진다** |
 
-- 저장소는 `/workspace` 안에 받는다. `rclone config` 전에 `export RCLONE_CONFIG=/workspace/rclone.conf`를 실행해 드라이브 연결도 그 안에 저장한다.
-- `rclone` 실행 파일은 `/workspace` 밖에 설치되므로, 서버를 다시 켜면 한 번 더 설치한다.
+서버의 터미널에서 차례로 실행한다. 이 저장소는 비공개라 `git clone`이 GitHub 토큰을 묻는다.
+
+```bash
+cd /workspace
+git clone -b claude/experiment-code https://github.com/144Dream1ng/HeuriShift-II.git
+cd HeuriShift-II
+bash setup_hosting.sh
+export RCLONE_CONFIG=/workspace/rclone.conf
+.venv/bin/rclone config
+SR_JOBS=10 JOBS=16 nohup bash run_hosting.sh > /dev/null 2>&1 &
+tail -f run.log
+```
+
+- `RCLONE_CONFIG`는 드라이브 연결도 `/workspace`에 남기려고 설정한다.
 - 종료 명령은 스크립트가 `runpodctl pod stop`으로 정한다. 끈 뒤에도 네트워크 볼륨 요금은 볼륨을 지울 때까지 나온다.
 
 ## 실행 순서
@@ -75,11 +81,12 @@ tail -f run.log
 
 | 계획서 순서 | 단계 | 하는 일 | 시작 조건 |
 |---:|---|---|---|
-| 1 | `verify` | 학습 자료 152,756행과 예행연습 1,485행 재현 | - |
+| 1 | `dataset` | 학습 퍼즐 4,000개와 상태 159,631개 생성. 결과가 저장소에 있으므로 다시 할 필요가 없다 | - |
+| 1 | `verify` | 학습 자료를 다시 만들어 비교, 예행연습 표 1,485행 재현 | - |
 | 2 | `budget` | SR 예산 실험, 최종 `max_evals` 결정 | - |
 | 3 | `dryrun` | 1편 자료로 아래 단계를 모두 시험 실행 | - |
 | 4 | (직접) | 계획서에 `max_evals`를 적고 상태를 ‘동결’로 바꿔 커밋 | - |
-| 5 | `generate` | 신규 문제 13,000개 생성 | 계획 동결 커밋 |
+| 5 | `generate` | 평가용 신규 문제 13,000개 생성 | 계획 동결 커밋 |
 | 6 | `train` | 선형식 50개, SR 20회 학습과 후보 정리 | 계획 동결 커밋 |
 | 7 | `select` | 주 비교와 필수 분석에 쓸 수식과 w 선택 | 6번 결과 |
 | 8 | `quality` | 품질 확인, 필요하면 w를 0.05씩 낮춤 | 7번 결과 |
@@ -94,14 +101,10 @@ tail -f run.log
 
 ## 동결 전에 계획서에서 정할 점
 
-코드를 만들며 찾은 틀린 문구와 빈 규칙은 계획서 v0.4.2에 적었다. 바뀐 내용은 계획서 10절에 있다. 동결 전에 남은 일은 두 가지다.
+바뀐 규칙과 이유는 계획서 10절에 있다. 동결 전에 남은 일은 두 가지다.
 
 - 예산 실험을 마치고 최종 `max_evals`를 계획서에 적는다.
 - 호스팅에 설치된 PySR, SymbolicRegression.jl, Julia의 실제 버전을 계획서에 적는다. 예행연습에는 Julia 1.13.5를 썼지만 코드를 만든 Windows PC에는 1.11.9가 설치됐다. 이유는 아래 ‘재현성’에 있다.
-
-학습 성분이 698개라는 조건은 자료로 다시 확인했다. 최대 최단거리 1 이상이 698성분(152,756행), 2 이상이 542성분(125,713행)이다. 698성분은 예행연습의 선형식 손실 50개를 모두 재현한다.
-
-SR 예산은 손실의 수렴으로 정하지만 R의 크기에도 영향을 줄 수 있다. 1편의 1,356문제로 가상 실행하면 RQ1의 답은 100,000단위(SR 시드 10개)와 300,000단위(5개)에서 모두 92% 이상 ‘아니요’였다. R의 중앙값은 1.03과 1.17로 달랐다.
 
 ### 재현성
 
@@ -110,10 +113,11 @@ SR 예산은 손실의 수렴으로 정하지만 R의 크기에도 영향을 줄
 
 ## 결과 파일
 
-본실험은 `results/plan2/main/`, 시험 실행은 `results/plan2/dryrun/`에 저장한다. `results/plan2/dryrun_small/`은 코드 점검용으로 SR 시드 2개, 3,000단위만 쓴 시험 실행이며 결과 해석에 쓰지 않는다. 다시 만들 수 있는 중간 파일은 `work/`에 두고 커밋하지 않는다.
+학습 자료는 `results/plan2/training/`, 본실험은 `results/plan2/main/`, 시험 실행은 `results/plan2/dryrun/`에 저장한다. `results/plan2/dryrun_small/`은 코드 점검용으로 SR 시드 2개, 3,000단위만 쓴 시험 실행이며 결과 해석에 쓰지 않는다. 다시 만들 수 있는 중간 파일은 `work/`에 두고 커밋하지 않는다.
 
 | 파일 | 내용 |
 |---|---|
+| `training/problems.csv`, `training/rows.npz` | 학습 퍼즐, 뽑은 상태의 특징과 최단거리 |
 | `problems_*.csv`, `generation.json` | 분할별 문제, 제외한 중복, 파일 해시 |
 | `candidates.csv`, `groups.json`, `training.json` | 수식 후보, 선택별 후보 목록, PySR 실행별 실제 평가량과 버전 |
 | `w_curve.csv`, `selected.json`, `loss_vs_search.csv` | 후보 × w 전체 결과, 고른 수식, 손실과 확장 수의 순위상관 |
@@ -128,7 +132,7 @@ SR 예산은 손실의 수렴으로 정하지만 R의 크기에도 영향을 줄
 | [config.py](heurishift2/config.py) | 계획서가 정한 모든 숫자 |
 | [kernel.py](heurishift2/kernel.py) | 모든 방법이 함께 쓰는 A*, 특징, H2·H4, BFS (Numba) |
 | [formula.py](heurishift2/formula.py) · [linear.py](heurishift2/linear.py) · [sr.py](heurishift2/sr.py) | 수식 해석과 복잡도, 선형식, PySR과 후보 정리 |
-| [data.py](heurishift2/data.py) · [puzzle.py](heurishift2/puzzle.py) | 학습 자료와 문제 생성. `puzzle.py`는 1편과 같은 파일 |
+| [data.py](heurishift2/data.py) · [puzzle.py](heurishift2/puzzle.py) | 학습 자료와 평가 문제 생성. `puzzle.py`는 1편과 같은 파일 |
 | [selection.py](heurishift2/selection.py) · [verdict.py](heurishift2/verdict.py) | 5절의 선택 규칙, 2절의 판정 |
 | [freeze.py](heurishift2/freeze.py) · [stages.py](heurishift2/stages.py) | 동결 검사, 단계별 실행 |
 

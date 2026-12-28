@@ -122,8 +122,9 @@ def main(folder, jobs=2):
     groups = json.loads((folder/"groups.json").read_text(encoding="utf-8"))
     rows, runs = table(folder/"candidates.csv"), table(folder/"final_runs.csv")
     problems = {s: table(folder/f"problems_{s}.csv") for s in ("select", "quality", "final")}
-    ids = [(p["cars"], p["min_key"]) for s in problems.values() for p in s]
-    check("분할 사이에 같은 성분이 없다", len(ids) == len(set(ids)))
+    training = table(folder.parent/"training/problems.csv")
+    ids = [(p["cars"], p["min_key"]) for s in (*problems.values(), training) for p in s]
+    check("학습 자료와 분할 사이에 같은 성분이 없다", len(ids) == len(set(ids)))
     with ProcessPoolExecutor(jobs) as pool:
         table_of = lambda ps, equation, weights: list(pool.map(
             solve, [(p, equation, weights) for p in ps], chunksize=20))     # [problem][weight]

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from heurishift2 import config as C
-from heurishift2 import data
+from heurishift2 import data, kernel
 
 pytestmark = pytest.mark.skipif(not C.VOLUME1.exists(), reason="run 'verify' once to clone")
 
@@ -44,7 +44,8 @@ def test_generation_skips_known_and_easy_components(monkeypatch):
     """Uses archived seeds: the main seed ranges stay untouched before the freeze."""
     monkeypatch.setitem(C.SPLITS, "select", (5, 630000, 1))
     first, log = data.generate_split("select", set(), jobs=2, chunk=10)
-    assert len(first) == 5 and all(p.max_distance == p.distance >= 2 for p in first)
+    assert len(first) == 5
+    assert all(p.max_distance == p.distance >= C.MIN_MAX_DISTANCE == 4 for p in first)
     known = {first[0].identity, first[2].identity}
     second, log = data.generate_split("select", known, jobs=2, chunk=10)
     assert log["duplicates"] == [first[0].seed, first[2].seed]
@@ -56,7 +57,59 @@ def test_problem_files_round_trip(tmp_path, components):
     assert data.load_problems(tmp_path/"p.csv") == components
 
 
-def test_training_rows():
+def test_rehearsal_rows():
+    x, y, ids = data.rehearsal_rows()
+    assert x.shape == (152756, 5) and len(np.unique(ids[:, 0])) == 698 and y.min() == 1
+
+
+def test_sampled_states(components):
+    for p in components:
+        keys, dist = data.label(p.array, p.key)
+        x, y, ids = data._sample(p)
+        assert len(y) == min(C.TRAIN_STATES, (dist > 0).sum()) == len(np.unique(ids[:, 1]))
+        assert set(ids[:, 0]) == {p.seed}
+        assert np.array_equal(dist[np.searchsorted(keys, ids[:, 1])], y) and y.min() == 1
+        assert np.array_equal(x, kernel.state_features(p.array, ids[:, 1]))
+        assert all(np.array_equal(a, b) for a, b in zip((x, y, ids), data._sample(p)))
+
+
+# ---- the stored training data ----
+
+stored = pytest.mark.skipif(not (C.TRAINING/"rows.npz").exists(), reason="run 'dataset' first")
+
+
+@stored
+def test_training_rows_are_the_ones_in_the_plan():
+    x, y, ids = data.training_rows()                        # also checks the hash
+    problems = data.training_problems()
+    assert x.shape == (C.TRAIN_ROWS, 5) and len(problems) == C.TRAIN[0] == 4000
+    assert list(dict.fromkeys(ids[:, 0].tolist())) == [p.seed for p in problems]
+    assert len(np.unique(ids, axis=0)) == len(ids)
+    assert min(p.distance for p in problems) == C.MIN_MAX_DISTANCE
+    first = [data._sample(p) for p in problems[:20]]
+    n = sum(len(v[1]) for v in first)
+    for part, whole in zip(map(np.concatenate, zip(*first)), (x, y, ids)):
+        assert np.array_equal(part, whole[:n])
+
+
+@stored
+def test_training_shares_no_component_with_the_first_study():
+    ids = {p.identity for p in data.training_problems()}
+    assert len(ids) == C.TRAIN[0] and not ids & data.volume1_identities()
+
+
+@stored
+def test_changed_training_rows_are_refused():
     x, y, ids = data.training_rows()
-    assert x.shape == (C.TRAIN_ROWS, 5) and len(np.unique(ids[:, 0])) == C.TRAIN_COMPONENTS
-    assert y.min() == 1
+    y[0] += 1
+    with pytest.raises(RuntimeError, match="differ"):
+        data.check_training(x, y, ids)
+
+
+def test_seed_ranges_do_not_meet():
+    """Room for three generator seeds per accepted component; seed 6,009,953 was the last used."""
+    ranges = sorted((first, first+3*n) for n, first, _ in (C.TRAIN, *C.SPLITS.values()))
+    assert all(end <= start for (_, end), (start, _) in zip(ranges, ranges[1:]))
+    rngs = [s for *_, s in (C.TRAIN, *C.SPLITS.values())]+[
+        C.TRAIN_STATE_SEED, C.BOOTSTRAP_SEED, C.SEED_BOOTSTRAP_SEED, C.TIMING_SEED]
+    assert len(set(rngs)) == len(rngs)

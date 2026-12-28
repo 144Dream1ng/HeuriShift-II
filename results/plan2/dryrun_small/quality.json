@@ -3,154 +3,178 @@
   "limit": 0,
   "groups": {
     "LIN": {
-      "weight": 148,
-      "passed": true,
-      "history": [
-        {
-          "weight": 158,
-          "failures": 1
-        },
-        {
-          "weight": 153,
-          "failures": 1
-        },
-        {
-          "weight": 148,
-          "failures": 0
-        }
-      ]
-    },
-    "SR": {
-      "weight": 114,
+      "weight": 104,
       "passed": false,
       "history": [
         {
-          "weight": 129,
-          "failures": 6
-        },
-        {
-          "weight": 124,
-          "failures": 5
-        },
-        {
           "weight": 119,
-          "failures": 2
+          "failures": 5
         },
         {
           "weight": 114,
           "failures": 1
+        },
+        {
+          "weight": 109,
+          "failures": 1
+        },
+        {
+          "weight": 104,
+          "failures": 1
+        }
+      ]
+    },
+    "SR": {
+      "weight": 104,
+      "passed": false,
+      "history": [
+        {
+          "weight": 119,
+          "failures": 5
+        },
+        {
+          "weight": 114,
+          "failures": 5
+        },
+        {
+          "weight": 109,
+          "failures": 2
+        },
+        {
+          "weight": 104,
+          "failures": 2
         }
       ]
     },
     "LIN_lambda1": {
-      "weight": 89,
+      "weight": 85,
       "passed": false,
       "history": [
         {
-          "weight": 104,
+          "weight": 100,
           "failures": 5
         },
         {
-          "weight": 99,
+          "weight": 95,
           "failures": 5
         },
         {
-          "weight": 94,
+          "weight": 90,
           "failures": 1
         },
         {
-          "weight": 89,
+          "weight": 85,
           "failures": 1
         }
       ]
     },
     "SR_lambda1": {
-      "weight": 70,
+      "weight": 61,
       "passed": true,
       "history": [
         {
-          "weight": 75,
+          "weight": 76,
+          "failures": 5
+        },
+        {
+          "weight": 71,
+          "failures": 2
+        },
+        {
+          "weight": 66,
           "failures": 1
         },
         {
-          "weight": 70,
+          "weight": 61,
           "failures": 0
         }
       ]
     },
     "LIN_lambda10": {
-      "weight": 148,
-      "passed": true,
+      "weight": 104,
+      "passed": false,
       "history": [
         {
-          "weight": 158,
+          "weight": 119,
+          "failures": 5
+        },
+        {
+          "weight": 114,
           "failures": 1
         },
         {
-          "weight": 153,
+          "weight": 109,
           "failures": 1
         },
         {
-          "weight": 148,
-          "failures": 0
+          "weight": 104,
+          "failures": 1
         }
       ]
     },
     "SR_lambda10": {
-      "weight": 114,
+      "weight": 104,
       "passed": false,
       "history": [
         {
-          "weight": 129,
-          "failures": 6
-        },
-        {
-          "weight": 124,
+          "weight": 119,
           "failures": 5
         },
         {
-          "weight": 119,
+          "weight": 114,
+          "failures": 5
+        },
+        {
+          "weight": 109,
           "failures": 2
         },
         {
-          "weight": 114,
-          "failures": 1
+          "weight": 104,
+          "failures": 2
         }
       ]
     },
     "SR_seed201": {
-      "weight": 114,
+      "weight": 105,
       "passed": false,
       "history": [
         {
-          "weight": 129,
+          "weight": 120,
           "failures": 6
         },
         {
-          "weight": 124,
+          "weight": 115,
           "failures": 5
         },
         {
-          "weight": 119,
+          "weight": 110,
           "failures": 2
         },
         {
-          "weight": 114,
-          "failures": 1
+          "weight": 105,
+          "failures": 2
         }
       ]
     },
     "SR_seed202": {
-      "weight": 62,
-      "passed": true,
+      "weight": 104,
+      "passed": false,
       "history": [
         {
-          "weight": 67,
-          "failures": 1
+          "weight": 119,
+          "failures": 5
         },
         {
-          "weight": 62,
-          "failures": 0
+          "weight": 114,
+          "failures": 5
+        },
+        {
+          "weight": 109,
+          "failures": 2
+        },
+        {
+          "weight": 104,
+          "failures": 2
         }
       ]
     },

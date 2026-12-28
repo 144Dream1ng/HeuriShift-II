@@ -50,7 +50,23 @@ class Profile:
         return path
 
 
-# ---- steps 2 and 5 -----------------------------------------------------------------------
+# ---- steps before the main run ------------------------------------------------------------
+
+def dataset(jobs):
+    """Section 3: the training components and rows. The only new problems before the freeze."""
+    path = C.TRAINING/"rows.npz"
+    if path.exists():
+        raise SystemExit(f"이미 있는 결과입니다: {path.relative_to(C.ROOT)}")
+    problems, log, (x, y, ids) = data.generate_training(jobs)
+    data.check_training(x, y, ids)
+    file = C.TRAINING/"problems.csv"
+    data.save_problems(file, problems)
+    data.write_json(C.TRAINING/"generation.json", dict(
+        problems=len(problems), rows=len(y), training_sha256=data.training_hash(x, y, ids),
+        problems_sha256=data.text_digest(file), **log))
+    np.savez_compressed(path, features=x.astype(np.int8), distance=y.astype(np.int16), ids=ids)
+    print(f"학습 퍼즐 {len(problems):,}개, 상태 {len(y):,}개")
+
 
 def budget(jobs):
     """Section 4: 100,000 / 300,000 / 1,000,000 evaluations, 3,000,000 only if needed."""
@@ -90,7 +106,8 @@ def generate(profile):
     report = {}
     path = profile.create("generation.json")
     known = data.volume1_identities() if profile.main else set()
-    before = len(known)
+    before, training = len(known), {p.identity for p in data.training_problems()}
+    known |= training
     sources = dict(select="held_out", quality="train", final="phase10", external="external")
     for split in C.SPLITS:
         if profile.main:
@@ -100,7 +117,7 @@ def generate(profile):
         file = profile.path(f"problems_{split}.csv")
         data.save_problems(file, problems)
         report[split] = dict(problems=len(problems), sha256=data.text_digest(file), **log)
-    report["volume1_components"] = before
+    report |= dict(volume1_components=before, training_components=len(training))
     data.write_json(path, report)
     print({k: v["problems"] for k, v in report.items() if isinstance(v, dict)})
 
@@ -253,10 +270,11 @@ def freeze_model(profile):
     out = profile.create("model.json")
     splits = {s: profile.path(f"problems_{s}.csv") for s in C.SPLITS}
     identities = [p.identity for s in C.SPLITS for p in profile.problems(s)]
+    identities += [p.identity for p in data.training_problems()]
     if profile.main:
         identities += data.volume1_identities()
     if len(set(identities)) != len(identities):
-        raise SystemExit("분할 사이 또는 1편 자료와 중복된 성분이 있습니다.")
+        raise SystemExit("분할 사이, 학습 자료 또는 1편 자료와 중복된 성분이 있습니다.")
     data.write_json(out, dict(
         code_sha256=freeze.code_hash(),
         training_sha256=data.read_json(profile.path("training.json"))["training_sha256"],
@@ -382,6 +400,10 @@ def analyses(profile):
 
     add("fifo_ties", pair, run_table(problems, pair, profile.jobs, fifo=True))
     add("rounded_output", pair, run_table(problems, pair, profile.jobs, rounded=True))
+    for low, high in C.DISTANCE_BINS:
+        part = [p for p in problems if low <= p.distance <= high]
+        if part:
+            add(f"distance_{low}_{high}", pair, run_table(part, pair, profile.jobs))
     for p in C.PENALTIES:
         table = {f"{m}_lambda{p}": (methods[f"{m}_lambda{p}"], methods[f"{m}_lambda{p}"]["weight"])
                  for m in MAIN_GROUPS if methods[f"{m}_lambda{p}"]}

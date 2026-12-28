@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(prog="heurishift2", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name, text in dict(
+            dataset="학습 퍼즐 4,000개 생성 (계획 동결 전)",
             verify="학습 자료와 예행연습 표 재현", budget="SR 예산 실험 (계획 동결 전)",
             generate="신규 문제 생성 (계획 동결 후)", train="선형식 50개와 SR 후보 학습",
             select="수식과 w 선택", quality="품질 확인", freeze="모델 동결 파일 작성",
@@ -36,6 +37,8 @@ def main():
     if args.command == "_worker":
         from .sr import worker
         worker(args.base, [tuple(map(int, t.split("/"))) for t in args.tasks])
+    elif args.command == "dataset":
+        stages.dataset(args.jobs)
     elif args.command == "verify":
         from .verify import verify
         verify(args.jobs)

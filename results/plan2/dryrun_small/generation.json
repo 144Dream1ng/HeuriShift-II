@@ -19,5 +19,6 @@
     "sha256": "d60b0409e34ff5bb7608a1813b3e6dd039e888df3cf6132b3ab2d38ca57e6cff",
     "source": "external"
   },
-  "volume1_components": 0
+  "volume1_components": 0,
+  "training_components": 4000
 }

@@ -11,7 +11,10 @@ OLD_LINEAR = {5: 4}                     # the archive numbers the vertical-vehic
 
 
 def verify(jobs=4):
-    x, y, ids = data.training_rows()
+    new = data.training_hash(*data.training_rows())
+    if data.training_hash(*data.generate_training(jobs)[2]) != new:
+        raise SystemExit("학습 자료를 다시 만든 결과가 저장된 파일과 다릅니다.")
+    x, y, ids = data.rehearsal_rows()
     fits = {(c["penalty"], tuple(map(int, re.findall(r"x(\d)", c["equation"])))): c
             for c in linear.candidates(x, y)}
     archive, worst = data.read_csv(ARCHIVE/"selection_rehearsal.csv"), 0.
@@ -43,9 +46,10 @@ def verify(jobs=4):
     # Ties between formulas with a logarithm depend on the last bit of the math library.
     ok = worst < 1e-6 and all(d["same_failures"] and "logabs1" in d["equation"]
                               and abs(d["reproduced"]/d["archived"]-1) < 1e-3 for d in different)
-    report = dict(passed=ok, training_rows=len(y),
-                  training_sha256=data.training_hash(x, y, ids),
-                  largest_linear_loss_difference=worst, rehearsal_rows=len(archive),
+    report = dict(passed=ok, training_rows=C.TRAIN_ROWS, training_sha256=new,
+                  rehearsal_training_rows=len(y),
+                  rehearsal_training_sha256=data.training_hash(x, y, ids),
+                  largest_linear_loss_difference=worst, rehearsal_searches=len(archive),
                   identical_rows=exact, different_rows=different,
                   max_expansions=int(runs.expanded.max()))
     data.write_json(C.RESULTS/"verification.json", report)

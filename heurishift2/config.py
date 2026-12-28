@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAN = ROOT/"PLAN_HEURISHIFT2.md"
 RESULTS = ROOT/"results"/"plan2"
 WORK = ROOT/"work"                      # large or machine-local files, not committed
+TRAINING = RESULTS/"training"           # made once, before the plan freeze
 VOLUME1 = ROOT/"external"/"HeuriShift"
 VOLUME1_URL = "https://github.com/144Dream1ng/HeuriShift.git"
 VOLUME1_COMMIT = "038168fe043dd2c2b420f3b4cfdfc2d17b2f5dbb"
@@ -13,15 +14,21 @@ VOLUME1_COMMIT = "038168fe043dd2c2b420f3b4cfdfc2d17b2f5dbb"
 N = 6
 BASE_LENGTHS = [3]*2 + [2]*9            # target (length 2) is added by the generator
 EXTERNAL_LENGTHS = [3]*4 + [2]*6
-TRAIN_COMPONENTS, TRAIN_ROWS = 698, 152756
-TRAIN_PER_COMPONENT, TRAIN_SEED = 256, 3
-MIN_MAX_DISTANCE = 2
-SPLITS = {                              # name: (components, first seed, start-sampling seed)
+MIN_MAX_DISTANCE = 4                    # easier puzzles take about three expansions
+TRAIN = (4000, 6_000_000, 9100008)      # components, first seed, start-sampling seed
+TRAIN_STATES, TRAIN_STATE_SEED = 40, 9100009
+TRAIN_ROWS = 159631
+TRAIN_SHA256 = "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+SPLITS = {                              # the same numbers for the problems of the main run
     "select": (2000, 2_000_000, 9100001),
     "quality": (2000, 3_000_000, 9100002),
     "final": (8000, 4_000_000, 9100003),
     "external": (1000, 5_000_000, 9100004),
 }
+# Section 7: the rehearsal was trained on the first study's components
+REHEARSAL_COMPONENTS, REHEARSAL_ROWS = 698, 152756
+REHEARSAL_STATES, REHEARSAL_SEED = 256, 3
+REHEARSAL_MIN_DISTANCE = 2
 
 # Section 4: candidates
 FEATURES = ("exit_distance", "direct_blockers", "h3_minus_direct", "clear_displacement",
@@ -50,5 +57,6 @@ MARGIN = 0.9
 BOOTSTRAP_SEED, BOOTSTRAP_DRAWS = 9100005, 20_000
 
 # Section 6: secondary analyses
+DISTANCE_BINS = ((4, 5), (6, 8), (9, 12), (13, 99))
 SEED_BOOTSTRAP_SEED = 9100006           # joint component and SR-seed resampling
 TIMING_SEED, TIMING_REPEATS = 9100007, 5

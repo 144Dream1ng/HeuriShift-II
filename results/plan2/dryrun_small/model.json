@@ -1,6 +1,6 @@
 {
-  "code_sha256": "3c1ff70505f440b6a9eb876d158dbd5ff6abae93ab9dc77f004c0a40e5bff62c",
-  "training_sha256": "128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d",
+  "code_sha256": "3281c94820df6b5869247c367a5ca9b3e40c8692380281e9616dbbd190923c78",
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06",
   "problems_sha256": {
     "select": "cc01f0e8095339c54ed6bbae63a1d45a02330bd0c7eef5c3d023036d79a9b057",
     "quality": "696ac41c916691811c1f7de100e7cc255a94f9b3da5c7de524e75179d87b4bb9",
@@ -10,60 +10,60 @@
   "duplicates": 0,
   "methods": {
     "LIN": {
-      "equation": "0.8409863117339713 + 1.1289843462960638 * x1 + 0.10353148347149671 * x2",
-      "complexity": 9,
+      "equation": "0.8442444673890047 + 1.2913133356294615 * x1",
+      "complexity": 5,
       "penalty": "10",
-      "weight": 148,
-      "quality_passed": true
+      "weight": 104,
+      "quality_passed": false
     },
     "SR": {
-      "equation": "logabs1(max(1.7182395, abs(x3) + 0.9521356)) + x1",
-      "complexity": 9,
+      "equation": "x1 + sqrtabs(max(1.0889287, x3))",
+      "complexity": 6,
       "penalty": "10",
-      "weight": 114,
+      "weight": 104,
       "quality_passed": false
     },
     "LIN_lambda1": {
-      "equation": "0.7927173455368406 + 0.27240512234018294 * x0 + 1.59158023111938 * x1 + -0.036132712398971395 * x4",
-      "complexity": 13,
+      "equation": "0.6856624267054982 + 0.24724102043098659 * x0 + 1.6366520888993246 * x1",
+      "complexity": 9,
       "penalty": "1",
-      "weight": 89,
+      "weight": 85,
       "quality_passed": false
     },
     "SR_lambda1": {
-      "equation": "x3 + logabs1(x2 + max(x2, 1.6675836))",
-      "complexity": 8,
+      "equation": "logabs1(x2) + abs(x3 + 0.9438438)",
+      "complexity": 7,
       "penalty": "1",
-      "weight": 70,
+      "weight": 61,
       "quality_passed": true
     },
     "LIN_lambda10": {
-      "equation": "0.8409863117339713 + 1.1289843462960638 * x1 + 0.10353148347149671 * x2",
-      "complexity": 9,
+      "equation": "0.8442444673890047 + 1.2913133356294615 * x1",
+      "complexity": 5,
       "penalty": "10",
-      "weight": 148,
-      "quality_passed": true
+      "weight": 104,
+      "quality_passed": false
     },
     "SR_lambda10": {
-      "equation": "logabs1(max(1.7182395, abs(x3) + 0.9521356)) + x1",
-      "complexity": 9,
+      "equation": "x1 + sqrtabs(max(1.0889287, x3))",
+      "complexity": 6,
       "penalty": "10",
-      "weight": 114,
+      "weight": 104,
       "quality_passed": false
     },
     "SR_seed201": {
-      "equation": "logabs1(max(1.7182395, abs(x3) + 0.9521356)) + x1",
-      "complexity": 9,
+      "equation": "x1 + sqrtabs(max(x3, 1.1442358))",
+      "complexity": 6,
       "penalty": "10",
-      "weight": 114,
+      "weight": 105,
       "quality_passed": false
     },
     "SR_seed202": {
-      "equation": "x3 + abs(sqrtabs(x2 + x0))",
-      "complexity": 7,
-      "penalty": "1",
-      "weight": 62,
-      "quality_passed": true
+      "equation": "x1 + sqrtabs(max(1.0889287, x3))",
+      "complexity": 6,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": false
     },
     "H2": {
       "equation": "H2",

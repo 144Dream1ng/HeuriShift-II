@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 갈 수 있는 단계까지 실행하고, 결과를 구글 드라이브에 올린 뒤 호스팅을 끈다.
-#   계획 동결 전: verify, budget, dryrun
+#   계획 동결 전: dataset(학습 퍼즐이 없을 때만), verify, budget, dryrun
 #   계획 동결 뒤: verify, generate, train, select, quality, freeze, 모델 동결 커밋, final, analyses, timing
 # 다시 실행하면 끝난 단계를 건너뛴다. 설정 방법은 README.md의 '리눅스 호스팅'에 있다.
 set -uo pipefail
@@ -17,6 +17,7 @@ UPLOAD_RETRY=${UPLOAD_RETRY:-300}       # 마지막 업로드가 실패했을 �
 
 # 호스팅을 껐다 켜도 남도록 Julia 패키지를 가상환경 안에 둔다.
 export JULIA_DEPOT_PATH=${JULIA_DEPOT_PATH:-$PWD/.venv/julia_depot:}
+export PATH="$PWD/.venv/bin:$PATH"      # setup_hosting.sh가 rclone을 여기에 둔다
 if [ -n "${RUNPOD_POD_ID:-}" ]; then
     export RCLONE_CONFIG=${RCLONE_CONFIG:-/workspace/rclone.conf}
 fi
@@ -57,6 +58,7 @@ commit() {                              # commit <메시지> <경로...>
 }
 
 before_freeze() {
+    stage "$R/training/rows.npz" dataset --jobs "$JOBS" &&
     stage '' verify --jobs "$JOBS" &&
     stage "$R/budget/decision.json" budget --sr-jobs "$SR_JOBS" || return 1
     # 중간에 끊긴 시험 실행은 이어서 할 수 없으므로 지우고 다시 만든다.
@@ -84,8 +86,8 @@ exec 9>"$LOCK.run"
 flock -n 9 || die "이미 실행 중입니다."
 
 # ---- 시작하기 전에 확인 ----
-[ -x "$PY" ] || die "$PY 이 없습니다. README의 설치 명령을 먼저 실행하세요."
-command -v rclone >/dev/null || die "rclone이 없습니다."
+[ -x "$PY" ] || die "$PY 이 없습니다. 'bash setup_hosting.sh'를 먼저 실행하세요."
+command -v rclone >/dev/null || die "rclone이 없습니다. 'bash setup_hosting.sh'를 먼저 실행하세요."
 rclone mkdir "$DRIVE" || die "구글 드라이브($DRIVE)에 쓸 수 없습니다. 'rclone config'를 확인하세요."
 if [ -n "${RUNPOD_POD_ID:-}" ]; then     # Runpod은 끌 때 /workspace 밖을 지운다
     case $PWD in /workspace/*) ;; *) die "Runpod에서는 저장소를 /workspace 안에 받아야 합니다." ;; esac

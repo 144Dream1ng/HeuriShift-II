@@ -1,9 +1,11 @@
 {
   "passed": true,
-  "training_rows": 152756,
-  "training_sha256": "128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d",
+  "training_rows": 159631,
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06",
+  "rehearsal_training_rows": 152756,
+  "rehearsal_training_sha256": "128ea30ff6a5b7b412178f284edf0e7af0c95a1ac181813f28a8812d519e2e3d",
   "largest_linear_loss_difference": 4.924581002985207e-07,
-  "rehearsal_rows": 1485,
+  "rehearsal_searches": 1485,
   "identical_rows": 1479,
   "different_rows": [
     {

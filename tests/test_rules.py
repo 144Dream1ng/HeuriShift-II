@@ -207,7 +207,9 @@ def test_seeds_and_limits_match_the_plan():
     text = C.PLAN.read_text(encoding="utf-8")
     numbers = [f"{C.SPLITS[s][1]:,}" for s in C.SPLITS]+[str(C.SPLITS[s][2]) for s in C.SPLITS]
     numbers += [f"{C.EXPANSION_LIMIT:,}회", f"default_rng({C.BOOTSTRAP_SEED})", "201~210",
-                "101~105", f"{C.TRAIN_ROWS:,}", f"default_rng({C.TRAIN_SEED})",
+                "101~105", f"{C.TRAIN_ROWS:,}", f"{C.TRAIN[0]:,}", f"{C.TRAIN[1]:,}",
+                f"Random({C.TRAIN[2]})", f"default_rng([{C.TRAIN_STATE_SEED}, 성분 시드])",
+                C.TRAIN_SHA256, f"최대 최단거리 {C.MIN_MAX_DISTANCE} 이상",
                 f"{C.BOOTSTRAP_DRAWS:,}회"]
     assert [n for n in numbers if n not in text] == []
     assert kernel.N == C.N == 6

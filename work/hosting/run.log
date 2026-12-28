@@ -429,3 +429,10 @@ results/plan2/main/model.json을 커밋한 뒤 'final'을 실행하세요.
 [2026-12-28 09:25:31] 시작: analyses
 33행을 results/plan2/main/analyses.csv에 저장했습니다.
 [2026-12-28 09:26:13] 시작: timing
+SR 637.1 us
+LIN 644.4 us
+H2_w1 645.0 us
+H2 645.0 us
+H4_w1 348.0 us
+H4 535.4 us
+[2026-12-28 09:33:07] 완료: 최종 판정과 필수 보조 분석까지 끝났습니다.

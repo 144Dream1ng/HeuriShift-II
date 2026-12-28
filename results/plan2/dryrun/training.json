@@ -1,0 +1,50 @@
+{
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06",
+  "max_evals": 3000,
+  "runs": [
+    {
+      "penalty": 1,
+      "seed": 201,
+      "max_evals": 3000,
+      "used_evals": 3014.590317670127,
+      "seconds": 33.8,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 1,
+      "seed": 202,
+      "max_evals": 3000,
+      "used_evals": 3026.649654515727,
+      "seconds": 33.9,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 201,
+      "max_evals": 3000,
+      "used_evals": 3014.3002361696663,
+      "seconds": 35.1,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    },
+    {
+      "penalty": 10,
+      "seed": 202,
+      "max_evals": 3000,
+      "used_evals": 3013.3837725755025,
+      "seconds": 33.1,
+      "pysr": "2.7.3",
+      "backend": "2.7.2",
+      "julia": "1.11.9",
+      "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06"
+    }
+  ]
+}

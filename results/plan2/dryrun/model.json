@@ -1,0 +1,83 @@
+{
+  "code_sha256": "3281c94820df6b5869247c367a5ca9b3e40c8692380281e9616dbbd190923c78",
+  "training_sha256": "1eab4e7e2065ef5ea4f71ba05408e609d962013d42f7091066a8071f5a679c06",
+  "problems_sha256": {
+    "select": "cc01f0e8095339c54ed6bbae63a1d45a02330bd0c7eef5c3d023036d79a9b057",
+    "quality": "696ac41c916691811c1f7de100e7cc255a94f9b3da5c7de524e75179d87b4bb9",
+    "final": "f332a088c557177ff6323442d950ce164c426d11d94437e1333bd50a8e03a5dd",
+    "external": "d60b0409e34ff5bb7608a1813b3e6dd039e888df3cf6132b3ab2d38ca57e6cff"
+  },
+  "duplicates": 0,
+  "methods": {
+    "LIN": {
+      "equation": "0.8442444673890045 + 1.2913133356294617 * x1",
+      "complexity": 5,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": false
+    },
+    "SR": {
+      "equation": "(x1 + 0.6596991) / 0.7833236",
+      "complexity": 5,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": true
+    },
+    "LIN_lambda1": {
+      "equation": "0.6856624267054982 + 0.24724102043098664 * x0 + 1.6366520888993246 * x1",
+      "complexity": 9,
+      "penalty": "1",
+      "weight": 85,
+      "quality_passed": false
+    },
+    "SR_lambda1": {
+      "equation": "logabs1(x2) + abs(x3 + 0.9438438)",
+      "complexity": 7,
+      "penalty": "1",
+      "weight": 61,
+      "quality_passed": true
+    },
+    "LIN_lambda10": {
+      "equation": "0.8442444673890045 + 1.2913133356294617 * x1",
+      "complexity": 5,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": false
+    },
+    "SR_lambda10": {
+      "equation": "(x1 + 0.6596991) / 0.7833236",
+      "complexity": 5,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": true
+    },
+    "SR_seed201": {
+      "equation": "sqrtabs(x3 + ((x1 * x2) + (x3 + 1.0714475)))",
+      "complexity": 10,
+      "penalty": "10",
+      "weight": 91,
+      "quality_passed": true
+    },
+    "SR_seed202": {
+      "equation": "(x1 + 0.6596991) / 0.7833236",
+      "complexity": 5,
+      "penalty": "10",
+      "weight": 104,
+      "quality_passed": true
+    },
+    "H2": {
+      "equation": "H2",
+      "complexity": 0,
+      "penalty": null,
+      "weight": 135,
+      "quality_passed": false
+    },
+    "H4": {
+      "equation": "H4",
+      "complexity": 0,
+      "penalty": null,
+      "weight": 110,
+      "quality_passed": false
+    }
+  }
+}

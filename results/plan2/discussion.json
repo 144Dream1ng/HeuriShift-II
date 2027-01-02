@@ -1,0 +1,61 @@
+{
+  "overestimates": {
+    "SR_lambda1": {
+      "equation": "sqrtabs(sqrtabs(x2 + -0.340782)) * (x3 - -1.4702059)",
+      "weight": 0.65,
+      "max_overestimate": 6.44435023364756,
+      "share_over_by_more_than_1": 0.10278078819276958
+    },
+    "LIN_lambda1": {
+      "equation": "0.6856624267054982 + 0.24724102043098664 * x0 + 1.6366520888993246 * x1",
+      "weight": 0.8,
+      "max_overestimate": 3.2212348640267425,
+      "share_over_by_more_than_1": 0.11014777831373605
+    },
+    "SR_lambda10": {
+      "equation": "logabs1(max(x2, 1.7419202)) + min(x3, x1 * 1.4218881)",
+      "weight": 1.01,
+      "max_overestimate": 2.296990312434101,
+      "share_over_by_more_than_1": 0.005638002643596795
+    },
+    "LIN_lambda10": {
+      "equation": "0.7729219225680869 + 0.5771232287402615 * x1 + 0.1549752985148728 * x2 + 0.5193123616325505 * x3",
+      "weight": 1.01,
+      "max_overestimate": 2.2944534387315976,
+      "share_over_by_more_than_1": 0.0036459083761925942
+    }
+  },
+  "weight_ranks": {
+    "SR_lambda1": {
+      "candidates": 25,
+      "weight_vs_search": -0.7380190670914878,
+      "loss_vs_weight": -0.19789972642148798,
+      "loss_vs_search": 0.37538461538461537
+    },
+    "LIN_lambda1": {
+      "candidates": 25,
+      "weight_vs_search": -0.8969123248647395,
+      "loss_vs_weight": -0.43522047708280315,
+      "loss_vs_search": 0.6415384615384615
+    },
+    "SR_lambda10": {
+      "candidates": 25,
+      "weight_vs_search": -0.9055335150796997,
+      "loss_vs_weight": 0.06201091488161328,
+      "loss_vs_search": 0.021927294115945222
+    },
+    "LIN_lambda10": {
+      "candidates": 25,
+      "weight_vs_search": -0.8685330739288748,
+      "loss_vs_weight": -0.6359712656864823,
+      "loss_vs_search": 0.8326279954530138
+    }
+  },
+  "input_limit": {
+    "states": 159631,
+    "distinct_inputs": 1872,
+    "smallest_possible_loss": 1.5368531328611623,
+    "h4_loss": 1.2229391534225809,
+    "share_of_states_where_h4_differs_for_equal_inputs": 0.5712674856387544
+  }
+}

@@ -153,6 +153,12 @@ tail -f run.log
 | `final_runs.csv`, `final_summary.csv`, `verdict.json` | 문제별 결과, 첫 번째 결과표, RQ1 판정 |
 | `analyses.csv`, `sr_seeds.json`, `timing.csv` | 필수 보조 분석, SR 시드 변동, 실행 시간 |
 
+`results/plan2/discussion.json`은 논문의 논의에 쓴 숫자다. 최종 결과를 본 뒤에 추가한 탐색적 분석이며 RQ1의 판정에는 쓰지 않았다. [discussion.py](analysis/discussion.py)가 학습 자료와 본실험 결과를 읽어 계산하고, 동결한 실험 코드는 바꾸지 않는다.
+
+```powershell
+.venv\Scripts\python analysis/discussion.py
+```
+
 ## 코드
 
 | 파일 | 역할 |
